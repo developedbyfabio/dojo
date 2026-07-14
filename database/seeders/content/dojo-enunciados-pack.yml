@@ -1,0 +1,476 @@
+# =============================================================================
+# Dojo — patch de ENUNCIADOS (statement_md reescrito, mais didático)
+# Indexado por slug. Faça merge por slug: substituir apenas `statement_md`.
+# NÃO cria exercícios, NÃO mexe em outros campos.
+# Estrutura: "A ideia" (leigo) em cima, "Tecnicamente" embaixo, regras e
+# exemplos em lista de marcadores (não numerada). Markdown.
+# =============================================================================
+
+# ---------------- MÓDULO 01 - CONDICIONAIS ----------------
+
+- slug: 01-condicionais/01-idade-maioridade
+  statement_md: |
+    **A ideia:** você recebe a idade de uma pessoa e precisa dizer se ela já é maior de idade.
+
+    **Tecnicamente:** implemente `eh_maior_de_idade(int $idade): bool`, que devolve `true` se a idade for 18 ou mais, e `false` caso contrário.
+
+    **Exemplos:**
+    - `eh_maior_de_idade(18)` → `true`
+    - `eh_maior_de_idade(17)` → `false`
+    - `eh_maior_de_idade(40)` → `true`
+
+- slug: 01-condicionais/02-classificar-nota
+  statement_md: |
+    **A ideia:** dada a nota de um aluno (de 0 a 10), diga se ele passou ou não.
+
+    **Tecnicamente:** implemente `classificar_nota(float $nota): string`, seguindo:
+    - nota 6 ou mais → `"aprovado"`
+    - nota menor que 6 → `"reprovado"`
+
+    **Exemplos:**
+    - `classificar_nota(9.0)` → `"aprovado"`
+    - `classificar_nota(6.0)` → `"aprovado"`
+    - `classificar_nota(5.9)` → `"reprovado"`
+
+- slug: 01-condicionais/03-sinal-do-numero
+  statement_md: |
+    **A ideia:** você recebe um número e precisa dizer se ele é positivo, negativo ou zero.
+
+    **Tecnicamente:** implemente `sinal(int $numero): string`, seguindo:
+    - maior que zero → `"positivo"`
+    - menor que zero → `"negativo"`
+    - igual a zero → `"zero"`
+
+    **Exemplos:**
+    - `sinal(5)` → `"positivo"`
+    - `sinal(-3)` → `"negativo"`
+    - `sinal(0)` → `"zero"`
+
+- slug: 01-condicionais/04-maior-de-dois
+  statement_md: |
+    **A ideia:** recebe dois números e devolve o maior dos dois. Se forem iguais, devolve o próprio valor.
+
+    **Tecnicamente:** implemente `maior_de_dois(int $a, int $b): int`, devolvendo o maior entre `$a` e `$b`. Não use `max()`.
+
+    **Exemplos:**
+    - `maior_de_dois(4, 9)` → `9`
+    - `maior_de_dois(10, 2)` → `10`
+    - `maior_de_dois(7, 7)` → `7`
+
+- slug: 01-condicionais/05-pode-dirigir
+  statement_md: |
+    **A ideia:** uma pessoa só pode dirigir se tiver 18 anos ou mais **e** tiver carteira (CNH). Diga se ela pode.
+
+    **Tecnicamente:** implemente `pode_dirigir(int $idade, bool $tem_cnh): bool`, devolvendo `true` somente quando a idade for 18 ou mais **e** `$tem_cnh` for `true`.
+
+    **Exemplos:**
+    - `pode_dirigir(20, true)` → `true`
+    - `pode_dirigir(20, false)` → `false`
+    - `pode_dirigir(16, true)` → `false`
+
+- slug: 01-condicionais/06-frete
+  statement_md: |
+    **A ideia:** uma loja cobra frete diferente conforme o valor da compra — quanto mais você gasta, menos paga de frete. Devolva o valor do frete de uma compra.
+
+    **Tecnicamente:** implemente `valor_frete(float $valor_compra): float`, seguindo as faixas:
+    - compra de 200 ou mais → frete `0.0` (grátis)
+    - compra de 100 a 199,99 → frete `10.0`
+    - compra abaixo de 100 → frete `20.0`
+
+    **Exemplos:**
+    - `valor_frete(250.0)` → `0.0`
+    - `valor_frete(150.0)` → `10.0`
+    - `valor_frete(80.0)` → `20.0`
+
+- slug: 01-condicionais/07-dia-da-semana
+  statement_md: |
+    **A ideia:** recebe um número de 1 a 7 e devolve o nome do dia da semana. Se não for de 1 a 7, devolve `"invalido"`.
+
+    **Tecnicamente:** implemente `dia_da_semana(int $numero): string`, com este de-para:
+    - `1` → `"domingo"`
+    - `2` → `"segunda"`
+    - `3` → `"terca"`
+    - `4` → `"quarta"`
+    - `5` → `"quinta"`
+    - `6` → `"sexta"`
+    - `7` → `"sabado"`
+    - qualquer outro → `"invalido"`
+
+    **Exemplos:**
+    - `dia_da_semana(1)` → `"domingo"`
+    - `dia_da_semana(6)` → `"sexta"`
+    - `dia_da_semana(9)` → `"invalido"`
+
+- slug: 01-condicionais/08-par-ou-impar
+  statement_md: |
+    **A ideia:** recebe um número e diz se ele é par ou ímpar.
+
+    **Tecnicamente:** implemente `par_ou_impar(int $n): string`. É `"par"` quando o número é divisível por 2 (resto zero), senão `"impar"`.
+
+    **Exemplos:**
+    - `par_ou_impar(4)` → `"par"`
+    - `par_ou_impar(7)` → `"impar"`
+    - `par_ou_impar(0)` → `"par"`
+
+- slug: 01-condicionais/09-reprovado-por-falta
+  statement_md: |
+    **A ideia:** um aluno é reprovado por falta quando o número de faltas passa do limite permitido. Diga se ele foi reprovado.
+
+    **Tecnicamente:** implemente `reprovado_por_falta(int $faltas, int $limite): bool`, devolvendo `true` quando `$faltas` for **maior que** `$limite` (atenção: maior que, não maior ou igual).
+
+    **Exemplos:**
+    - `reprovado_por_falta(10, 8)` → `true`
+    - `reprovado_por_falta(5, 8)` → `false`
+    - `reprovado_por_falta(8, 8)` → `false`
+
+- slug: 01-condicionais/10-maior-de-tres
+  statement_md: |
+    **A ideia:** recebe três números e devolve o maior deles.
+
+    **Tecnicamente:** escreva do zero `maior_de_tres(int $a, int $b, int $c): int`, devolvendo o maior entre os três. Não use `max()`.
+
+    **Exemplos:**
+    - `maior_de_tres(1, 2, 3)` → `3`
+    - `maior_de_tres(9, 1, 4)` → `9`
+    - `maior_de_tres(-1, -5, -3)` → `-1`
+
+- slug: 01-condicionais/11-triangulo-valido
+  statement_md: |
+    **A ideia:** três medidas só formam um triângulo se cada lado for menor que a soma dos outros dois. Diga se as três medidas formam um triângulo.
+
+    **Tecnicamente:** escreva do zero `triangulo_valido(int $a, int $b, int $c): string`. É `"sim"` quando `$a < $b + $c` **e** `$b < $a + $c` **e** `$c < $a + $b`; senão `"nao"`.
+
+    **Exemplos:**
+    - `triangulo_valido(3, 4, 5)` → `"sim"`
+    - `triangulo_valido(1, 1, 1)` → `"sim"`
+    - `triangulo_valido(1, 2, 3)` → `"nao"`
+
+- slug: 01-condicionais/12-ano-bissexto
+  statement_md: |
+    **A ideia:** ano bissexto é o que tem 29 de fevereiro. A regra parece "de 4 em 4 anos", mas tem exceções nos anos redondos. Diga se um ano é bissexto.
+
+    **Tecnicamente:** escreva do zero `ano_bissexto(int $ano): bool`, seguindo:
+    - divisível por 4 e **não** por 100 → é bissexto
+    - divisível por 400 → é bissexto
+    - nos demais casos → não é
+
+    **Exemplos:**
+    - `ano_bissexto(2000)` → `true`
+    - `ano_bissexto(1900)` → `false`
+    - `ano_bissexto(2024)` → `true`
+
+# ---------------- MÓDULO 02 - LAÇOS ----------------
+
+- slug: 02-lacos/01-soma-ate-n
+  statement_md: |
+    **A ideia:** some todos os números de 1 até N. Por exemplo, até 5 é 1+2+3+4+5.
+
+    **Tecnicamente:** implemente `soma_ate(int $n): int`, devolvendo a soma de todos os inteiros de 1 a N.
+
+    **Exemplos:**
+    - `soma_ate(5)` → `15`
+    - `soma_ate(10)` → `55`
+    - `soma_ate(1)` → `1`
+
+- slug: 02-lacos/02-fatorial
+  statement_md: |
+    **A ideia:** o fatorial de um número é a multiplicação de todos os números de 1 até ele — o fatorial de 5 é 5×4×3×2×1. Por convenção, o fatorial de 0 é 1.
+
+    **Tecnicamente:** implemente `fatorial(int $n): int`, devolvendo o produto de 1 até N, com `fatorial(0) = 1`.
+
+    **Exemplos:**
+    - `fatorial(5)` → `120`
+    - `fatorial(3)` → `6`
+    - `fatorial(0)` → `1`
+
+- slug: 02-lacos/03-contar-pares
+  statement_md: |
+    **A ideia:** recebe uma lista de números e conta quantos deles são pares.
+
+    **Tecnicamente:** implemente `contar_pares(array $numeros): int`, contando os elementos divisíveis por 2.
+
+    **Exemplos:**
+    - `contar_pares([1, 2, 3, 4])` → `2`
+    - `contar_pares([2, 4, 6])` → `3`
+    - `contar_pares([1, 3, 5])` → `0`
+
+- slug: 02-lacos/04-soma-pares-ate
+  statement_md: |
+    **A ideia:** some apenas os números pares de 1 até N. Até 10, seriam 2+4+6+8+10.
+
+    **Tecnicamente:** implemente `soma_pares_ate(int $n): int`, devolvendo a soma dos inteiros pares de 1 a N.
+
+    **Exemplos:**
+    - `soma_pares_ate(10)` → `30`
+    - `soma_pares_ate(5)` → `6`
+    - `soma_pares_ate(1)` → `0`
+
+- slug: 02-lacos/05-contar-vogais
+  statement_md: |
+    **A ideia:** recebe uma palavra ou frase e conta quantas vogais (a, e, i, o, u) ela tem. Use texto em minúsculas e sem acento.
+
+    **Tecnicamente:** escreva do zero `contar_vogais(string $texto): int`, contando os caracteres que são `a`, `e`, `i`, `o` ou `u`.
+
+    **Exemplos:**
+    - `contar_vogais("banana")` → `3`
+    - `contar_vogais("aeiou")` → `5`
+    - `contar_vogais("xyz")` → `0`
+
+- slug: 02-lacos/06-maior-da-lista
+  statement_md: |
+    **A ideia:** recebe uma lista de números (nunca vazia) e devolve o maior deles.
+
+    **Tecnicamente:** escreva do zero `maior_da_lista(array $numeros): int`, percorrendo a lista e devolvendo o maior valor. Não use `max()`.
+
+    **Exemplos:**
+    - `maior_da_lista([3, 1, 2])` → `3`
+    - `maior_da_lista([10, 20, 30])` → `30`
+    - `maior_da_lista([-1, -5, -3])` → `-1`
+
+- slug: 02-lacos/07-media-lista
+  statement_md: |
+    **A ideia:** recebe uma lista de números e devolve a média — a soma dividida pela quantidade.
+
+    **Tecnicamente:** escreva do zero `media_lista(array $numeros): float`, devolvendo a média aritmética da lista (nunca vem vazia).
+
+    **Exemplos:**
+    - `media_lista([2, 4, 6])` → `4.0`
+    - `media_lista([1, 2])` → `1.5`
+    - `media_lista([10])` → `10.0`
+
+- slug: 02-lacos/08-fizzbuzz
+  statement_md: |
+    **A ideia:** um jogo clássico de programação. Para os números de 1 até N, monte uma lista trocando alguns por palavras.
+
+    **Tecnicamente:** escreva do zero `fizzbuzz(int $n): array`, onde cada número de 1 a N vira:
+    - múltiplo de 3 → `"Fizz"`
+    - múltiplo de 5 → `"Buzz"`
+    - múltiplo de 3 e 5 ao mesmo tempo → `"FizzBuzz"`
+    - os demais → o próprio número como texto
+
+    **Exemplos:**
+    - `fizzbuzz(5)` → `["1", "2", "Fizz", "4", "Buzz"]`
+    - `fizzbuzz(3)` → `["1", "2", "Fizz"]`
+
+- slug: 02-lacos/09-inverter-texto
+  statement_md: |
+    **A ideia:** recebe uma palavra e devolve ela escrita de trás para frente. Use letras sem acento.
+
+    **Tecnicamente:** escreva do zero `inverter_texto(string $texto): string`, devolvendo o texto invertido.
+
+    **Exemplos:**
+    - `inverter_texto("roma")` → `"amor"`
+    - `inverter_texto("abc")` → `"cba"`
+    - `inverter_texto("php")` → `"php"`
+
+# ---------------- MÓDULO 03 - ARRAYS ----------------
+
+- slug: 03-arrays/01-soma-do-array
+  statement_md: |
+    **A ideia:** recebe uma lista de números e devolve a soma de todos. Lista vazia soma 0.
+
+    **Tecnicamente:** implemente `soma_do_array(array $numeros): int`, percorrendo e acumulando todos os elementos.
+
+    **Exemplos:**
+    - `soma_do_array([1, 2, 3, 4])` → `10`
+    - `soma_do_array([])` → `0`
+    - `soma_do_array([5])` → `5`
+
+- slug: 03-arrays/02-contar-maiores-que
+  statement_md: |
+    **A ideia:** recebe uma lista e um número de corte, e conta quantos elementos da lista são maiores que esse corte.
+
+    **Tecnicamente:** escreva do zero `contar_maiores_que(array $numeros, int $limite): int`, contando os elementos maiores que `$limite`.
+
+    **Exemplos:**
+    - `contar_maiores_que([1, 5, 3, 8, 2], 4)` → `2`
+    - `contar_maiores_que([1, 2, 3], 5)` → `0`
+
+- slug: 03-arrays/03-tem-valor
+  statement_md: |
+    **A ideia:** recebe uma lista e um valor, e diz se aquele valor existe na lista.
+
+    **Tecnicamente:** escreva do zero `tem_valor(array $lista, int $valor): bool`, devolvendo `true` se `$valor` estiver na lista.
+
+    **Exemplos:**
+    - `tem_valor([1, 2, 3], 2)` → `true`
+    - `tem_valor([1, 2, 3], 9)` → `false`
+
+- slug: 03-arrays/04-filtrar-pares
+  statement_md: |
+    **A ideia:** recebe uma lista de números e devolve uma nova lista só com os pares, na mesma ordem.
+
+    **Tecnicamente:** escreva do zero `filtrar_pares(array $numeros): array`, devolvendo uma nova lista apenas com os elementos pares.
+
+    **Exemplos:**
+    - `filtrar_pares([1, 2, 3, 4, 5, 6])` → `[2, 4, 6]`
+    - `filtrar_pares([1, 3, 5])` → `[]`
+
+- slug: 03-arrays/05-dobrar-valores
+  statement_md: |
+    **A ideia:** recebe uma lista de números e devolve uma nova lista com cada número multiplicado por 2.
+
+    **Tecnicamente:** escreva do zero `dobrar_valores(array $numeros): array`, devolvendo uma nova lista com cada elemento dobrado.
+
+    **Exemplos:**
+    - `dobrar_valores([1, 2, 3])` → `[2, 4, 6]`
+    - `dobrar_valores([5])` → `[10]`
+
+- slug: 03-arrays/06-menor-valor
+  statement_md: |
+    **A ideia:** recebe uma lista de números (nunca vazia) e devolve o menor deles.
+
+    **Tecnicamente:** escreva do zero `menor_valor(array $numeros): int`, percorrendo e devolvendo o menor valor. Não use `min()`.
+
+    **Exemplos:**
+    - `menor_valor([3, 1, 2])` → `1`
+    - `menor_valor([-1, -5, -3])` → `-5`
+
+- slug: 03-arrays/07-contar-ocorrencias
+  statement_md: |
+    **A ideia:** recebe uma lista e um valor, e conta quantas vezes esse valor aparece na lista.
+
+    **Tecnicamente:** escreva do zero `contar_ocorrencias(array $lista, int $valor): int`, contando as ocorrências exatas de `$valor`.
+
+    **Exemplos:**
+    - `contar_ocorrencias([1, 2, 2, 3, 2], 2)` → `3`
+    - `contar_ocorrencias([1, 1, 1], 2)` → `0`
+
+- slug: 03-arrays/08-juntar-nomes
+  statement_md: |
+    **A ideia:** recebe uma lista de nomes e junta todos em um texto só, separados por vírgula e espaço. Lista vazia vira `""`.
+
+    **Tecnicamente:** escreva do zero `juntar_nomes(array $nomes): string`, unindo os itens com `", "` entre eles.
+
+    **Exemplos:**
+    - `juntar_nomes(["Ana", "Bruno", "Caio"])` → `"Ana, Bruno, Caio"`
+    - `juntar_nomes(["Ana"])` → `"Ana"`
+
+# ---------------- MÓDULO 04 - FUNÇÕES ----------------
+
+- slug: 04-funcoes/01-saudacao
+  statement_md: |
+    **A ideia:** recebe um nome e devolve uma saudação no formato `"Olá, NOME!"`.
+
+    **Tecnicamente:** escreva do zero `saudacao(string $nome): string`, devolvendo `"Olá, "` seguido do nome e de `"!"`.
+
+    **Exemplos:**
+    - `saudacao("Fabio")` → `"Olá, Fabio!"`
+    - `saudacao("Ana")` → `"Olá, Ana!"`
+
+- slug: 04-funcoes/02-area-retangulo
+  statement_md: |
+    **A ideia:** calcula a área de um retângulo, que é a largura vezes a altura.
+
+    **Tecnicamente:** escreva do zero `area_retangulo(float $largura, float $altura): float`, devolvendo `largura × altura`.
+
+    **Exemplos:**
+    - `area_retangulo(2.0, 3.0)` → `6.0`
+    - `area_retangulo(5.0, 5.0)` → `25.0`
+
+- slug: 04-funcoes/03-celsius-para-fahrenheit
+  statement_md: |
+    **A ideia:** converte uma temperatura de Celsius para Fahrenheit.
+
+    **Tecnicamente:** escreva do zero `celsius_para_fahrenheit(float $c): float`, aplicando `F = C × 9 / 5 + 32`. Cuidado com a ordem das operações.
+
+    **Exemplos:**
+    - `celsius_para_fahrenheit(0.0)` → `32.0`
+    - `celsius_para_fahrenheit(100.0)` → `212.0`
+    - `celsius_para_fahrenheit(37.0)` → `98.6`
+
+- slug: 04-funcoes/04-soma-intervalo
+  statement_md: |
+    **A ideia:** some todos os números inteiros de A até B, incluindo os dois. De 1 a 5 é 1+2+3+4+5.
+
+    **Tecnicamente:** escreva do zero `soma_intervalo(int $a, int $b): int`, devolvendo a soma dos inteiros de A a B (inclusive).
+
+    **Exemplos:**
+    - `soma_intervalo(1, 5)` → `15`
+    - `soma_intervalo(10, 12)` → `33`
+
+- slug: 04-funcoes/05-eh-primo
+  statement_md: |
+    **A ideia:** um número primo só pode ser dividido certinho por 1 e por ele mesmo (como 2, 3, 5, 7...). Diga se um número é primo.
+
+    **Tecnicamente:** escreva do zero `eh_primo(int $n): bool`. É `true` se N for maior que 1 e não tiver nenhum divisor entre 2 e N-1.
+
+    **Exemplos:**
+    - `eh_primo(7)` → `true`
+    - `eh_primo(9)` → `false`
+    - `eh_primo(2)` → `true`
+    - `eh_primo(1)` → `false`
+
+- slug: 04-funcoes/06-preco-final
+  statement_md: |
+    **A ideia:** calcula o preço final de um produto depois de aplicar um desconto em porcentagem. O desconto é opcional — se não vier, é 0.
+
+    **Tecnicamente:** escreva do zero `preco_final(float $preco, float $desconto = 0.0): float`, devolvendo `preço × (1 − desconto / 100)`. O parâmetro `$desconto` tem valor padrão `0.0`.
+
+    **Exemplos:**
+    - `preco_final(100.0, 10.0)` → `90.0`
+    - `preco_final(100.0, 0.0)` → `100.0`
+    - `preco_final(50.0)` → `50.0`
+
+# ---------------- MÓDULO 05 - STRINGS ----------------
+
+- slug: 05-strings/01-gritar
+  statement_md: |
+    **A ideia:** recebe um texto e devolve tudo em letras MAIÚSCULAS. Use letras sem acento.
+
+    **Tecnicamente:** escreva do zero `gritar(string $texto): string`, devolvendo o texto em caixa alta.
+
+    **Exemplos:**
+    - `gritar("bom dia")` → `"BOM DIA"`
+    - `gritar("php")` → `"PHP"`
+
+- slug: 05-strings/02-primeiro-nome
+  statement_md: |
+    **A ideia:** recebe um nome completo e devolve só o primeiro nome (a primeira palavra).
+
+    **Tecnicamente:** escreva do zero `primeiro_nome(string $nome_completo): string`, separando o texto pelos espaços e devolvendo a primeira parte.
+
+    **Exemplos:**
+    - `primeiro_nome("Fabio Henrique")` → `"Fabio"`
+    - `primeiro_nome("Ana")` → `"Ana"`
+
+- slug: 05-strings/03-comeca-com
+  statement_md: |
+    **A ideia:** diz se um texto começa com um certo pedaço (prefixo).
+
+    **Tecnicamente:** escreva do zero `comeca_com(string $texto, string $prefixo): bool`, devolvendo `true` se `$texto` começar com `$prefixo`.
+
+    **Exemplos:**
+    - `comeca_com("Laravel", "Lara")` → `true`
+    - `comeca_com("PHP", "Py")` → `false`
+
+- slug: 05-strings/04-iniciais
+  statement_md: |
+    **A ideia:** recebe um nome completo e devolve as iniciais em maiúsculas — `"joao silva"` vira `"JS"`. Use nomes sem acento.
+
+    **Tecnicamente:** escreva do zero `iniciais(string $nome_completo): string`, pegando a primeira letra de cada palavra em maiúscula e juntando.
+
+    **Exemplos:**
+    - `iniciais("joao silva")` → `"JS"`
+    - `iniciais("maria clara souza")` → `"MCS"`
+
+- slug: 05-strings/05-censurar
+  statement_md: |
+    **A ideia:** recebe um texto e uma palavra, e troca toda ocorrência dessa palavra por `"***"`.
+
+    **Tecnicamente:** escreva do zero `censurar(string $texto, string $palavra): string`, substituindo todas as ocorrências de `$palavra` por `"***"`.
+
+    **Exemplos:**
+    - `censurar("que droga isso", "droga")` → `"que *** isso"`
+    - `censurar("tudo certo", "droga")` → `"tudo certo"`
+
+- slug: 05-strings/06-eh-palindromo
+  statement_md: |
+    **A ideia:** um palíndromo é uma palavra que fica igual lida de trás para frente, como "arara". Diga se o texto é palíndromo. Use palavras simples, sem acento nem espaço.
+
+    **Tecnicamente:** escreva do zero `eh_palindromo(string $texto): bool`, devolvendo `true` se o texto for igual à sua versão invertida.
+
+    **Exemplos:**
+    - `eh_palindromo("arara")` → `true`
+    - `eh_palindromo("gato")` → `false`
+    - `eh_palindromo("ovo")` → `true`

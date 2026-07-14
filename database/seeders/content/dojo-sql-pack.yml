@@ -1,0 +1,141 @@
+# =============================================================================
+# Dojo — modulo 06 SQL (tipo sql_query)
+# O aluno escreve SELECTs em solucao.sql; o harness roda contra o banco
+# isolado dojo_sql (usuario SOMENTE LEITURA) e compara o resultset.
+# Rode `php artisan dojo:sql-init` para montar o banco de exercicios.
+#
+# Tabelas:
+#   clientes(id, nome, cidade, idade)
+#   produtos(id, nome, preco, categoria)
+#   pedidos(id, cliente_id, produto_id, quantidade)
+# =============================================================================
+
+- slug: 06-sql/01-listar-clientes
+  module_slug: 06-sql
+  module_title: "SQL"
+  module_order: 6
+  exercise_order: 1
+  title: "Listar clientes"
+  difficulty: 1
+  type: sql_query
+  result_ordered: true
+  statement_md: |
+    Escreva um `SELECT` que traga as colunas **nome** e **cidade** de todos os
+    clientes, ordenados por `id`.
+  concept_md: "SELECT escolhe as colunas; ORDER BY define a ordem das linhas."
+  starter_code: |
+    -- Tabelas: clientes(id, nome, cidade, idade)
+    -- Traga nome e cidade de todos os clientes, ordenados por id.
+    SELECT
+  hints:
+    - "SELECT nome, cidade FROM clientes ORDER BY id;"
+  expected_result:
+    - { nome: "Ana",   cidade: "Sao Paulo" }
+    - { nome: "Bruno", cidade: "Rio de Janeiro" }
+    - { nome: "Caio",  cidade: "Sao Paulo" }
+    - { nome: "Duda",  cidade: "Belo Horizonte" }
+    - { nome: "Eva",   cidade: "Rio de Janeiro" }
+
+- slug: 06-sql/02-filtrar-cidade
+  module_slug: 06-sql
+  module_title: "SQL"
+  module_order: 6
+  exercise_order: 2
+  title: "Clientes de uma cidade"
+  difficulty: 2
+  type: sql_query
+  result_ordered: true
+  statement_md: |
+    Traga apenas a coluna **nome** dos clientes cuja cidade seja `Sao Paulo`,
+    ordenados por **nome**.
+  concept_md: "WHERE filtra as linhas antes de exibir."
+  starter_code: |
+    -- clientes(id, nome, cidade, idade)
+    -- Só os nomes dos clientes de 'Sao Paulo', ordenados por nome.
+    SELECT
+  hints:
+    - "Use WHERE cidade = 'Sao Paulo'."
+    - "SELECT nome FROM clientes WHERE cidade = 'Sao Paulo' ORDER BY nome;"
+  expected_result:
+    - { nome: "Ana" }
+    - { nome: "Caio" }
+
+- slug: 06-sql/03-produtos-caros
+  module_slug: 06-sql
+  module_title: "SQL"
+  module_order: 6
+  exercise_order: 3
+  title: "Produtos mais caros"
+  difficulty: 2
+  type: sql_query
+  result_ordered: true
+  statement_md: |
+    Traga as colunas **nome** e **preco** dos produtos com preço **maior que 200**,
+    ordenados do mais caro para o mais barato.
+  concept_md: "ORDER BY ... DESC inverte a ordem (do maior para o menor)."
+  starter_code: |
+    -- produtos(id, nome, preco, categoria)
+    -- nome e preco dos produtos com preco > 200, do mais caro ao mais barato.
+    SELECT
+  hints:
+    - "WHERE preco > 200 e ORDER BY preco DESC."
+    - "SELECT nome, preco FROM produtos WHERE preco > 200 ORDER BY preco DESC;"
+  expected_result:
+    - { nome: "Monitor", preco: 900.00 }
+    - { nome: "Cadeira", preco: 700.00 }
+    - { nome: "Headset", preco: 250.00 }
+
+- slug: 06-sql/04-contar-por-cidade
+  module_slug: 06-sql
+  module_title: "SQL"
+  module_order: 6
+  exercise_order: 4
+  title: "Clientes por cidade"
+  difficulty: 3
+  type: sql_query
+  result_ordered: true
+  statement_md: |
+    Conte quantos clientes existem em cada cidade. Traga as colunas **cidade** e
+    **total** (o apelido da contagem), ordenadas por **cidade**.
+  concept_md: "GROUP BY agrupa linhas; COUNT(*) conta cada grupo. Use AS para nomear a coluna."
+  starter_code: |
+    -- clientes(id, nome, cidade, idade)
+    -- Quantos clientes por cidade: colunas cidade e total, ordenado por cidade.
+    SELECT
+  hints:
+    - "Agrupe com GROUP BY cidade e conte com COUNT(*) AS total."
+    - "SELECT cidade, COUNT(*) AS total FROM clientes GROUP BY cidade ORDER BY cidade;"
+  expected_result:
+    - { cidade: "Belo Horizonte", total: 1 }
+    - { cidade: "Rio de Janeiro", total: 2 }
+    - { cidade: "Sao Paulo",      total: 2 }
+
+- slug: 06-sql/05-join-pedidos
+  module_slug: 06-sql
+  module_title: "SQL"
+  module_order: 6
+  exercise_order: 5
+  title: "Pedidos com nomes"
+  difficulty: 4
+  type: sql_query
+  result_ordered: true
+  statement_md: |
+    Para cada pedido, traga o nome do cliente (coluna **cliente**) e o nome do
+    produto (coluna **produto**), ordenados pelo `id` do pedido.
+    Use os apelidos `cliente` e `produto`.
+  concept_md: "JOIN combina linhas de tabelas relacionadas pelas chaves (cliente_id, produto_id)."
+  starter_code: |
+    -- pedidos(id, cliente_id, produto_id, quantidade)
+    -- clientes(id, nome, ...)  produtos(id, nome, ...)
+    -- Para cada pedido: nome do cliente (AS cliente) e do produto (AS produto),
+    -- ordenado por pedidos.id.
+    SELECT
+  hints:
+    - "Junte pedidos com clientes (ON clientes.id = pedidos.cliente_id) e com produtos."
+    - "SELECT c.nome AS cliente, p.nome AS produto FROM pedidos ped JOIN clientes c ON c.id = ped.cliente_id JOIN produtos p ON p.id = ped.produto_id ORDER BY ped.id;"
+  expected_result:
+    - { cliente: "Ana",   produto: "Teclado" }
+    - { cliente: "Ana",   produto: "Monitor" }
+    - { cliente: "Bruno", produto: "Mouse" }
+    - { cliente: "Caio",  produto: "Cadeira" }
+    - { cliente: "Eva",   produto: "Headset" }

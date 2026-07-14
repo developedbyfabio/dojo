@@ -1,0 +1,198 @@
+- slug: 01-condicionais/01-idade-maioridade
+  module_slug: 01-condicionais
+  module_title: "Condicionais"
+  module_order: 1
+  exercise_order: 1
+  title: "Maioridade"
+  difficulty: 1
+  function_name: eh_maior_de_idade
+  statement_md: |
+    Implemente `eh_maior_de_idade`, que recebe uma idade (inteiro) e devolve
+    `true` se a pessoa tem 18 anos ou mais, e `false` caso contrário.
+    Exemplos: eh_maior_de_idade(18) -> true; eh_maior_de_idade(17) -> false
+  concept_md: "Uma comparação como `$idade >= 18` já resulta em `true`/`false` sozinha."
+  starter_code: |
+    <?php
+    function eh_maior_de_idade(int $idade): bool
+    {
+        // seu codigo aqui
+        return false;
+    }
+  hints:
+    - "Você não precisa de if aqui: o resultado de uma comparação já é um booleano."
+  test_cases:
+    - { args: [18], expected: true }
+    - { args: [17], expected: false }
+    - { args: [40], expected: true }
+    - { args: [0],  expected: false }
+
+- slug: 01-condicionais/02-classificar-nota
+  module_slug: 01-condicionais
+  module_title: "Condicionais"
+  module_order: 1
+  exercise_order: 2
+  title: "Classificar nota"
+  difficulty: 1
+  function_name: classificar_nota
+  statement_md: |
+    Implemente `classificar_nota` (nota de 0 a 10): devolve "aprovado" se a nota
+    for 6 ou mais, senão "reprovado".
+    Exemplos: classificar_nota(9.0) -> "aprovado"; classificar_nota(5.9) -> "reprovado"
+  concept_md: "Devolver textos diferentes por caso é o trabalho clássico do if/else."
+  starter_code: |
+    <?php
+    function classificar_nota(float $nota): string
+    {
+        // seu codigo aqui
+        return '';
+    }
+  hints:
+    - "Use if ($nota >= 6) { ... } else { ... }."
+  test_cases:
+    - { args: [9.0], expected: "aprovado" }
+    - { args: [6.0], expected: "aprovado" }
+    - { args: [5.9], expected: "reprovado" }
+    - { args: [0.0], expected: "reprovado" }
+
+- slug: 01-condicionais/03-sinal-do-numero
+  module_slug: 01-condicionais
+  module_title: "Condicionais"
+  module_order: 1
+  exercise_order: 3
+  title: "Sinal do número"
+  difficulty: 2
+  function_name: sinal
+  statement_md: |
+    Implemente `sinal` (inteiro): "positivo" se > 0, "negativo" se < 0, "zero" se = 0.
+    Exemplos: sinal(5) -> "positivo"; sinal(-3) -> "negativo"; sinal(0) -> "zero"
+  concept_md: "Três caminhos: if / elseif / else."
+  starter_code: |
+    <?php
+    function sinal(int $numero): string
+    {
+        // seu codigo aqui
+        return '';
+    }
+  hints:
+    - "Comece testando > 0, depois < 0, e o else cobre o zero."
+  test_cases:
+    - { args: [5],   expected: "positivo" }
+    - { args: [-3],  expected: "negativo" }
+    - { args: [0],   expected: "zero" }
+    - { args: [100], expected: "positivo" }
+    - { args: [-1],  expected: "negativo" }
+
+- slug: 01-condicionais/04-maior-de-dois
+  module_slug: 01-condicionais
+  module_title: "Condicionais"
+  module_order: 1
+  exercise_order: 4
+  title: "O maior de dois"
+  difficulty: 2
+  function_name: maior_de_dois
+  statement_md: |
+    Implemente `maior_de_dois` (dois inteiros): devolve o maior. Se iguais, devolve o valor.
+    NÃO use max(). Exemplos: maior_de_dois(4, 9) -> 9; maior_de_dois(7, 7) -> 7
+  concept_md: "Comparar e devolver: o if escolhe qual valor retornar."
+  starter_code: |
+    <?php
+    function maior_de_dois(int $a, int $b): int
+    {
+        // seu codigo aqui
+        return 0;
+    }
+  hints:
+    - "if ($a >= $b) return $a; senão return $b;"
+  test_cases:
+    - { args: [4, 9],   expected: 9 }
+    - { args: [10, 2],  expected: 10 }
+    - { args: [7, 7],   expected: 7 }
+    - { args: [-5, -1], expected: -1 }
+
+- slug: 01-condicionais/05-pode-dirigir
+  module_slug: 01-condicionais
+  module_title: "Condicionais"
+  module_order: 1
+  exercise_order: 5
+  title: "Pode dirigir?"
+  difficulty: 2
+  function_name: pode_dirigir
+  statement_md: |
+    Pode dirigir quem tem 18+ E possui CNH. Implemente `pode_dirigir(int $idade, bool $tem_cnh): bool`.
+    Exemplos: pode_dirigir(20, true) -> true; pode_dirigir(16, true) -> false
+  concept_md: "Duas condições ao mesmo tempo: combine com && (E)."
+  starter_code: |
+    <?php
+    function pode_dirigir(int $idade, bool $tem_cnh): bool
+    {
+        // seu codigo aqui
+        return false;
+    }
+  hints:
+    - "return $idade >= 18 && $tem_cnh;"
+  test_cases:
+    - { args: [20, true],  expected: true }
+    - { args: [20, false], expected: false }
+    - { args: [16, true],  expected: false }
+    - { args: [18, true],  expected: true }
+    - { args: [17, false], expected: false }
+
+- slug: 01-condicionais/06-frete
+  module_slug: 01-condicionais
+  module_title: "Condicionais"
+  module_order: 1
+  exercise_order: 6
+  title: "Valor do frete"
+  difficulty: 3
+  function_name: valor_frete
+  statement_md: |
+    Frete por faixa: compra >= 200 -> 0.0; de 100 a 199,99 -> 10.0; abaixo de 100 -> 20.0.
+    Implemente `valor_frete(float $valor_compra): float`.
+    Exemplos: valor_frete(250.0) -> 0.0; valor_frete(150.0) -> 10.0; valor_frete(80.0) -> 20.0
+  concept_md: "Faixas exigem ordem correta de comparação no if/elseif/else."
+  starter_code: |
+    <?php
+    function valor_frete(float $valor_compra): float
+    {
+        // seu codigo aqui
+        return 0.0;
+    }
+  hints:
+    - "Teste a maior faixa primeiro (>= 200), depois >= 100, e o else é o resto."
+  test_cases:
+    - { args: [250.0], expected: 0.0 }
+    - { args: [200.0], expected: 0.0 }
+    - { args: [150.0], expected: 10.0 }
+    - { args: [100.0], expected: 10.0 }
+    - { args: [80.0],  expected: 20.0 }
+    - { args: [0.0],   expected: 20.0 }
+
+- slug: 01-condicionais/07-dia-da-semana
+  module_slug: 01-condicionais
+  module_title: "Condicionais"
+  module_order: 1
+  exercise_order: 7
+  title: "Dia da semana"
+  difficulty: 3
+  function_name: dia_da_semana
+  statement_md: |
+    Recebe 1 a 7 e devolve o nome: 1 domingo, 2 segunda, 3 terca, 4 quarta,
+    5 quinta, 6 sexta, 7 sabado. Qualquer outro -> "invalido".
+    Exemplos: dia_da_semana(1) -> "domingo"; dia_da_semana(9) -> "invalido"
+  concept_md: "Para um de-para direto, o match é mais limpo que vários elseif."
+  starter_code: |
+    <?php
+    function dia_da_semana(int $numero): string
+    {
+        // seu codigo aqui
+        return '';
+    }
+  hints:
+    - "Experimente match ($numero) { 1 => 'domingo', ..., default => 'invalido' };"
+  test_cases:
+    - { args: [1], expected: "domingo" }
+    - { args: [2], expected: "segunda" }
+    - { args: [6], expected: "sexta" }
+    - { args: [7], expected: "sabado" }
+    - { args: [9], expected: "invalido" }
+    - { args: [0], expected: "invalido" }

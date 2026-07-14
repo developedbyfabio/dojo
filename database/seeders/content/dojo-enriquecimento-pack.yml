@@ -1,0 +1,474 @@
+# =============================================================================
+# Dojo — pacote de ENRIQUECIMENTO (tags + exemplo) para o modo Fácil
+# Indexado por slug. Faça merge nos exercícios existentes: setar `tags` (json)
+# e `example` (text) por slug. Não cria exercícios novos.
+# Os exemplos são "código parecido" (mesmo conceito, NÃO a resposta).
+# Sintaxe validada com php -l.
+# =============================================================================
+
+# ---------------- MÓDULO 01 - CONDICIONAIS ----------------
+
+- slug: 01-condicionais/01-idade-maioridade
+  tags: ["condicionais", "comparação >=", "booleano", "return"]
+  example: |
+    <?php
+    // Exemplo parecido: dizer se um número é positivo.
+    function eh_positivo(int $n): bool
+    {
+        return $n > 0; // uma comparação já vale true/false
+    }
+    // eh_positivo(5) -> true ; eh_positivo(-2) -> false
+
+- slug: 01-condicionais/02-classificar-nota
+  tags: ["condicionais", "if / else", "comparação >", "string"]
+  example: |
+    <?php
+    // Exemplo parecido: situação do estoque.
+    function situacao_estoque(int $qtd): string
+    {
+        if ($qtd > 0) {
+            return "tem";
+        } else {
+            return "acabou";
+        }
+    }
+    // situacao_estoque(3) -> "tem" ; situacao_estoque(0) -> "acabou"
+
+- slug: 01-condicionais/03-sinal-do-numero
+  tags: ["condicionais", "if / elseif / else", "comparação", "3 caminhos"]
+  example: |
+    <?php
+    // Exemplo parecido: nível da bateria (três faixas).
+    function nivel_bateria(int $pct): string
+    {
+        if ($pct >= 80) {
+            return "cheia";
+        } elseif ($pct >= 20) {
+            return "media";
+        } else {
+            return "baixa";
+        }
+    }
+    // nivel_bateria(90) -> "cheia" ; nivel_bateria(50) -> "media" ; nivel_bateria(10) -> "baixa"
+
+- slug: 01-condicionais/04-maior-de-dois
+  tags: ["condicionais", "if / else", "comparação >=", "return"]
+  example: |
+    <?php
+    // Exemplo parecido: devolver o MENOR de dois (o seu exercício é o maior).
+    function mais_barato(int $a, int $b): int
+    {
+        if ($a <= $b) {
+            return $a;
+        } else {
+            return $b;
+        }
+    }
+    // mais_barato(4, 9) -> 4
+
+- slug: 01-condicionais/05-pode-dirigir
+  tags: ["condicionais", "operador && (E)", "booleano"]
+  example: |
+    <?php
+    // Exemplo parecido: pode sacar (duas condições juntas).
+    function pode_sacar(float $saldo, float $valor): bool
+    {
+        return $saldo >= $valor && $valor > 0;
+    }
+    // pode_sacar(100, 30) -> true ; pode_sacar(100, 200) -> false
+
+- slug: 01-condicionais/06-frete
+  tags: ["condicionais", "if / elseif / else", "faixas de valor", "float"]
+  example: |
+    <?php
+    // Exemplo parecido: faixa etária (três faixas).
+    function faixa_etaria(int $idade): string
+    {
+        if ($idade < 13) {
+            return "crianca";
+        } elseif ($idade < 60) {
+            return "adulto";
+        } else {
+            return "idoso";
+        }
+    }
+    // faixa_etaria(10) -> "crianca" ; faixa_etaria(30) -> "adulto" ; faixa_etaria(70) -> "idoso"
+
+- slug: 01-condicionais/07-dia-da-semana
+  tags: ["condicionais", "match", "de-para"]
+  example: |
+    <?php
+    // Exemplo parecido: nome do mês com match.
+    function nome_mes(int $m): string
+    {
+        return match ($m) {
+            1 => "jan",
+            2 => "fev",
+            3 => "mar",
+            default => "?",
+        };
+    }
+    // nome_mes(2) -> "fev" ; nome_mes(9) -> "?"
+
+- slug: 01-condicionais/08-par-ou-impar
+  tags: ["condicionais", "operador % (resto)", "if / else"]
+  example: |
+    <?php
+    // Exemplo parecido: divisível por 5?
+    function divisivel_por_5(int $n): bool
+    {
+        return $n % 5 === 0; // resto zero = divisível
+    }
+    // divisivel_por_5(10) -> true ; divisivel_por_5(7) -> false
+
+- slug: 01-condicionais/09-reprovado-por-falta
+  tags: ["condicionais", "comparação >", "booleano"]
+  example: |
+    <?php
+    // Exemplo parecido: passou do limite de temperatura?
+    function acima_do_limite(int $temp, int $max): bool
+    {
+        return $temp > $max; // atenção: > (não >=)
+    }
+    // acima_do_limite(80, 70) -> true ; acima_do_limite(50, 70) -> false
+
+- slug: 01-condicionais/10-maior-de-tres
+  tags: ["condicionais", "if", "comparação", "maior até agora"]
+  example: |
+    <?php
+    // Exemplo parecido: o MENOR de três (seu exercício é o maior; troque < por >).
+    function menor_de_tres(int $a, int $b, int $c): int
+    {
+        $m = $a;
+        if ($b < $m) { $m = $b; }
+        if ($c < $m) { $m = $c; }
+        return $m;
+    }
+    // menor_de_tres(5, 2, 8) -> 2
+
+- slug: 01-condicionais/11-triangulo-valido
+  tags: ["condicionais", "operador && (E)", "comparação", "string"]
+  example: |
+    <?php
+    // Exemplo parecido: aprovado em tudo (três condições juntas).
+    function aprovado_em_tudo(int $p1, int $p2, int $p3): string
+    {
+        if ($p1 >= 6 && $p2 >= 6 && $p3 >= 6) {
+            return "sim";
+        } else {
+            return "nao";
+        }
+    }
+    // aprovado_em_tudo(7, 8, 6) -> "sim" ; aprovado_em_tudo(7, 5, 9) -> "nao"
+
+- slug: 01-condicionais/12-ano-bissexto
+  tags: ["condicionais", "operador % (resto)", "&& e ||", "booleano"]
+  example: |
+    <?php
+    // Exemplo parecido: múltiplo de 6 (combinar restos com &&).
+    function eh_multiplo_de_6(int $n): bool
+    {
+        return $n % 2 === 0 && $n % 3 === 0;
+    }
+    // eh_multiplo_de_6(12) -> true ; eh_multiplo_de_6(8) -> false
+
+# ---------------- MÓDULO 02 - LAÇOS ----------------
+
+- slug: 02-lacos/01-soma-ate-n
+  tags: ["laço for", "acumulador", "soma"]
+  example: |
+    <?php
+    // Exemplo do padrão "acumulador": somar itens de uma lista.
+    $total = 0;
+    foreach ([10, 20, 30] as $valor) {
+        $total += $valor;
+    }
+    // $total = 60
+
+- slug: 02-lacos/02-fatorial
+  tags: ["laço for", "acumulador", "multiplicação"]
+  example: |
+    <?php
+    // Exemplo parecido: acumulador que SOMA (no fatorial você MULTIPLICA).
+    $s = 0;
+    for ($i = 1; $i <= 5; $i++) {
+        $s += $i;
+    }
+    // $s = 15  (1+2+3+4+5)
+
+- slug: 02-lacos/03-contar-pares
+  tags: ["foreach", "operador % (resto)", "contador"]
+  example: |
+    <?php
+    // Exemplo parecido: contar os negativos de uma lista.
+    $neg = 0;
+    foreach ([1, -2, 3, -4] as $n) {
+        if ($n < 0) { $neg++; }
+    }
+    // $neg = 2
+
+- slug: 02-lacos/04-soma-pares-ate
+  tags: ["laço for", "operador % (resto)", "acumulador"]
+  example: |
+    <?php
+    // Exemplo parecido: somar os múltiplos de 3 até 10.
+    $s = 0;
+    for ($i = 1; $i <= 10; $i++) {
+        if ($i % 3 === 0) { $s += $i; }
+    }
+    // $s = 18  (3+6+9)
+
+- slug: 02-lacos/05-contar-vogais
+  tags: ["string", "str_split", "foreach", "comparação"]
+  example: |
+    <?php
+    // Exemplo parecido: contar quantas letras 'a' existem.
+    $c = 0;
+    foreach (str_split("banana") as $ch) {
+        if ($ch === 'a') { $c++; }
+    }
+    // $c = 3
+
+- slug: 02-lacos/06-maior-da-lista
+  tags: ["array", "foreach", "comparação", "atualizar variável"]
+  example: |
+    <?php
+    // Exemplo parecido: percorrer comparando cada item.
+    $todosPositivos = true;
+    foreach ([3, 5, -1] as $n) {
+        if ($n <= 0) { $todosPositivos = false; }
+    }
+    // $todosPositivos vira false por causa do -1
+
+- slug: 02-lacos/07-media-lista
+  tags: ["array", "count", "divisão", "média"]
+  example: |
+    <?php
+    // Exemplo parecido: usar count() para saber o tamanho e dividir.
+    $notas = [8, 6, 10, 4];
+    echo count($notas);        // 4 (quantos itens)
+    echo 100 / count($notas);  // 25
+
+- slug: 02-lacos/08-fizzbuzz
+  tags: ["laço for", "operador % (resto)", "if / elseif / else", "montar lista"]
+  example: |
+    <?php
+    // Exemplo parecido: classificar 1..4 como par/ímpar numa lista.
+    $r = [];
+    for ($i = 1; $i <= 4; $i++) {
+        $r[] = ($i % 2 === 0) ? "par" : "impar";
+    }
+    // ["impar", "par", "impar", "par"]
+
+- slug: 02-lacos/09-inverter-texto
+  tags: ["string", "strrev", "índice de caractere"]
+  example: |
+    <?php
+    // Exemplo parecido: caracteres por posição e inverter.
+    $t = "sol";
+    echo $t[0];          // "s"
+    echo $t[2];          // "l"
+    echo strrev("abc");  // "cba"
+
+# ---------------- MÓDULO 03 - ARRAYS ----------------
+
+- slug: 03-arrays/01-soma-do-array
+  tags: ["array", "foreach", "acumulador", "soma"]
+  example: |
+    <?php
+    // Exemplo parecido: só percorrer o array item a item.
+    foreach ([2, 4, 6] as $n) {
+        echo $n; // imprime 2, depois 4, depois 6
+    }
+
+- slug: 03-arrays/02-contar-maiores-que
+  tags: ["array", "foreach", "comparação >", "contador"]
+  example: |
+    <?php
+    // Exemplo parecido: contar quantos são iguais a zero.
+    $zeros = 0;
+    foreach ([0, 3, 0, 5] as $n) {
+        if ($n === 0) { $zeros++; }
+    }
+    // $zeros = 2
+
+- slug: 03-arrays/03-tem-valor
+  tags: ["array", "in_array", "booleano"]
+  example: |
+    <?php
+    // Exemplo parecido: in_array com outros dados.
+    $frutas = ["maca", "uva"];
+    var_dump(in_array("uva", $frutas, true));  // true
+    var_dump(in_array("pera", $frutas, true)); // false
+
+- slug: 03-arrays/04-filtrar-pares
+  tags: ["array", "foreach", "operador % (resto)", "montar nova lista"]
+  example: |
+    <?php
+    // Exemplo parecido: montar uma nova lista só com os positivos.
+    $positivos = [];
+    foreach ([-1, 2, -3, 4] as $n) {
+        if ($n > 0) { $positivos[] = $n; }
+    }
+    // [2, 4]
+
+- slug: 03-arrays/05-dobrar-valores
+  tags: ["array", "foreach", "multiplicação", "montar nova lista"]
+  example: |
+    <?php
+    // Exemplo parecido: nova lista somando 1 em cada (você vai multiplicar).
+    $maisUm = [];
+    foreach ([1, 2, 3] as $n) {
+        $maisUm[] = $n + 1;
+    }
+    // [2, 3, 4]
+
+- slug: 03-arrays/06-menor-valor
+  tags: ["array", "foreach", "comparação", "menor até agora"]
+  example: |
+    <?php
+    // Exemplo parecido: aqui acha o MAIOR (seu exercício é o menor; troque > por <).
+    $lista = [3, 5, 1];
+    $ref = $lista[0];
+    foreach ($lista as $n) {
+        if ($n > $ref) { $ref = $n; }
+    }
+    // $ref = 5
+
+- slug: 03-arrays/07-contar-ocorrencias
+  tags: ["array", "foreach", "comparação ===", "contador"]
+  example: |
+    <?php
+    // Exemplo parecido: contar quantos são pares.
+    $c = 0;
+    foreach ([1, 2, 3, 4] as $n) {
+        if ($n % 2 === 0) { $c++; }
+    }
+    // $c = 2
+
+- slug: 03-arrays/08-juntar-nomes
+  tags: ["array", "implode", "string"]
+  example: |
+    <?php
+    // Exemplo parecido: implode com outro separador.
+    $cores = ["azul", "verde"];
+    echo implode(" - ", $cores); // "azul - verde"
+
+# ---------------- MÓDULO 04 - FUNÇÕES ----------------
+
+- slug: 04-funcoes/01-saudacao
+  tags: ["função", "parâmetro", "string", "interpolação"]
+  example: |
+    <?php
+    // Exemplo parecido: uma despedida.
+    function despedida(string $nome): string
+    {
+        return "Tchau, {$nome}.";
+    }
+    // despedida("Ana") -> "Tchau, Ana."
+
+- slug: 04-funcoes/02-area-retangulo
+  tags: ["função", "parâmetro", "multiplicação", "float"]
+  example: |
+    <?php
+    // Exemplo parecido: função que dobra um número.
+    function dobro(float $x): float
+    {
+        return $x * 2;
+    }
+    // dobro(4.0) -> 8.0
+
+- slug: 04-funcoes/03-celsius-para-fahrenheit
+  tags: ["função", "fórmula", "ordem das operações", "float"]
+  example: |
+    <?php
+    // Exemplo parecido: média de dois (parênteses garantem a ordem).
+    function media_dois(float $a, float $b): float
+    {
+        return ($a + $b) / 2;
+    }
+    // media_dois(4.0, 6.0) -> 5.0
+
+- slug: 04-funcoes/04-soma-intervalo
+  tags: ["função", "laço for", "acumulador"]
+  example: |
+    <?php
+    // Exemplo parecido: percorrer de 3 até 6.
+    for ($i = 3; $i <= 6; $i++) {
+        echo $i; // 3, 4, 5, 6
+    }
+
+- slug: 04-funcoes/05-eh-primo
+  tags: ["função", "laço for", "operador % (resto)", "return antecipado"]
+  example: |
+    <?php
+    // Exemplo parecido: retornar assim que achar algo (return antecipado).
+    function tem_negativo(array $ns): bool
+    {
+        foreach ($ns as $n) {
+            if ($n < 0) { return true; }
+        }
+        return false;
+    }
+    // tem_negativo([2, -1, 3]) -> true
+
+- slug: 04-funcoes/06-preco-final
+  tags: ["função", "parâmetro opcional", "porcentagem", "float"]
+  example: |
+    <?php
+    // Exemplo parecido: aplicar uma taxa (você vai aplicar desconto).
+    function com_taxa(float $valor, float $taxa = 10.0): float
+    {
+        return $valor + $valor * $taxa / 100;
+    }
+    // com_taxa(100) -> 110.0 ; com_taxa(100, 0) -> 100.0
+
+# ---------------- MÓDULO 05 - STRINGS ----------------
+
+- slug: 05-strings/01-gritar
+  tags: ["string", "strtoupper", "strtolower"]
+  example: |
+    <?php
+    // Exemplo parecido: caixa alta e caixa baixa.
+    echo strtolower("PHP"); // "php"
+    echo strtoupper("ola"); // "OLA"
+
+- slug: 05-strings/02-primeiro-nome
+  tags: ["string", "explode", "array", "índice"]
+  example: |
+    <?php
+    // Exemplo parecido: quebrar por vírgula e pegar um pedaço.
+    $partes = explode(",", "a,b,c");
+    echo $partes[0]; // "a"
+    echo $partes[2]; // "c"
+
+- slug: 05-strings/03-comeca-com
+  tags: ["string", "str_starts_with", "booleano"]
+  example: |
+    <?php
+    // Exemplo parecido: termina com? (mesma família de função).
+    var_dump(str_ends_with("arquivo.php", ".php")); // true
+    var_dump(str_starts_with("Ola", "O"));          // true
+
+- slug: 05-strings/04-iniciais
+  tags: ["string", "explode", "foreach", "strtoupper", "índice"]
+  example: |
+    <?php
+    // Exemplo parecido: primeira letra de uma palavra, em maiúscula.
+    $p = "joao";
+    echo strtoupper($p[0]); // "J"
+
+- slug: 05-strings/05-censurar
+  tags: ["string", "str_replace"]
+  example: |
+    <?php
+    // Exemplo parecido: trocar uma palavra por outra.
+    echo str_replace("mundo", "PHP", "ola mundo"); // "ola PHP"
+
+- slug: 05-strings/06-eh-palindromo
+  tags: ["string", "strrev", "comparação ==="]
+  example: |
+    <?php
+    // Exemplo parecido: inverter e comparar exatamente.
+    echo strrev("casa");        // "asac"
+    var_dump("abc" === "abc");  // true (=== compara exatamente)

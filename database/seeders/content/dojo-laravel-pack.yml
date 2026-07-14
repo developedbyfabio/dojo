@@ -1,0 +1,420 @@
+# =============================================================================
+# Dojo — modulo 07 LARAVEL (Fase 3): artisan_command, http_endpoint,
+# livewire_component. O aluno escreve a classe Sandbox\Solucao em solucao.php;
+# o harness copia para o app-sandbox descartavel e roda o teste (PHPUnit).
+# A classe é SEMPRE `namespace Sandbox; class Solucao`. O teste do exercicio
+# fica em test_code (classe Sandbox\Tests\Feature\SolucaoTest).
+# =============================================================================
+
+- slug: 07-laravel/01-comando-ola
+  module_slug: 07-laravel
+  module_title: "Laravel"
+  module_order: 7
+  exercise_order: 1
+  title: "Seu primeiro comando Artisan"
+  difficulty: 2
+  type: artisan_command
+  tags: ["artisan", "comando", "console", "handle()"]
+  statement_md: |
+    Crie um comando Artisan de assinatura `dojo:ola` que imprime exatamente
+    `Ola, Dojo!` na saída. Complete o método `handle()` da classe `Solucao`.
+  concept_md: "Um comando Artisan estende `Command`, tem um `$signature` e faz o trabalho no `handle()`. `$this->line('...')` escreve na tela."
+  example: |
+    <?php
+    // Exemplo parecido: um comando que imprime a hora atual.
+    namespace Sandbox;
+    use Illuminate\Console\Command;
+    class Exemplo extends Command
+    {
+        protected $signature = 'exemplo:hora';
+        public function handle(): int
+        {
+            $this->line('Sao 10h');
+            return self::SUCCESS;
+        }
+    }
+  starter_code: |
+    <?php
+
+    namespace Sandbox;
+
+    use Illuminate\Console\Command;
+
+    class Solucao extends Command
+    {
+        protected $signature = 'dojo:ola';
+
+        protected $description = 'Imprime uma saudação';
+
+        public function handle(): int
+        {
+            // seu codigo aqui
+
+            return self::SUCCESS;
+        }
+    }
+  hints:
+    - "Dentro do handle(), use $this->line('Ola, Dojo!');"
+  test_code: |
+    <?php
+
+    namespace Sandbox\Tests\Feature;
+
+    use Sandbox\Tests\TestCase;
+
+    class SolucaoTest extends TestCase
+    {
+        public function test_imprime_saudacao(): void
+        {
+            $this->artisan('dojo:ola')
+                ->expectsOutput('Ola, Dojo!')
+                ->assertExitCode(0);
+        }
+    }
+
+- slug: 07-laravel/02-comando-soma
+  module_slug: 07-laravel
+  module_title: "Laravel"
+  module_order: 7
+  exercise_order: 2
+  title: "Comando com argumentos"
+  difficulty: 3
+  type: artisan_command
+  tags: ["artisan", "argumentos", "console"]
+  statement_md: |
+    Crie um comando `dojo:soma {a} {b}` que imprime a soma dos dois números.
+    Ex.: `dojo:soma 2 3` imprime `5`.
+  concept_md: "Argumentos entram no `$signature` entre chaves e são lidos com `$this->argument('nome')` (vêm como texto — converta para int)."
+  example: |
+    <?php
+    // Exemplo parecido: comando que dobra um número.
+    namespace Sandbox;
+    use Illuminate\Console\Command;
+    class Exemplo extends Command
+    {
+        protected $signature = 'exemplo:dobro {n}';
+        public function handle(): int
+        {
+            $n = (int) $this->argument('n');
+            $this->line((string) ($n * 2));
+            return self::SUCCESS;
+        }
+    }
+  starter_code: |
+    <?php
+
+    namespace Sandbox;
+
+    use Illuminate\Console\Command;
+
+    class Solucao extends Command
+    {
+        protected $signature = 'dojo:soma {a} {b}';
+
+        protected $description = 'Soma dois números';
+
+        public function handle(): int
+        {
+            // seu codigo aqui
+
+            return self::SUCCESS;
+        }
+    }
+  hints:
+    - "$a = (int) $this->argument('a'); $b = (int) $this->argument('b');"
+    - "$this->line((string) ($a + $b));"
+  test_code: |
+    <?php
+
+    namespace Sandbox\Tests\Feature;
+
+    use Sandbox\Tests\TestCase;
+
+    class SolucaoTest extends TestCase
+    {
+        public function test_soma_dois(): void
+        {
+            $this->artisan('dojo:soma 2 3')->expectsOutput('5')->assertExitCode(0);
+        }
+
+        public function test_soma_outros(): void
+        {
+            $this->artisan('dojo:soma 10 15')->expectsOutput('25')->assertExitCode(0);
+        }
+    }
+
+- slug: 07-laravel/03-endpoint-ping
+  module_slug: 07-laravel
+  module_title: "Laravel"
+  module_order: 7
+  exercise_order: 3
+  title: "Um endpoint que responde JSON"
+  difficulty: 2
+  type: http_endpoint
+  tags: ["http", "controller", "response()->json", "rota"]
+  statement_md: |
+    Faça a classe `Solucao` responder, quando chamada como controller, o JSON
+    `{"pong": true}` com status 200. O método a implementar é o `__invoke()`.
+    (O teste registra a rota `/ping` apontando para a sua classe.)
+  concept_md: "Um controller invocável tem um método `__invoke()`. `response()->json([...])` devolve JSON com status 200."
+  example: |
+    <?php
+    // Exemplo parecido: responder um status simples.
+    namespace Sandbox;
+    class Exemplo
+    {
+        public function __invoke()
+        {
+            return response()->json(['ok' => true]);
+        }
+    }
+  starter_code: |
+    <?php
+
+    namespace Sandbox;
+
+    class Solucao
+    {
+        public function __invoke()
+        {
+            // devolva o JSON {"pong": true}
+        }
+    }
+  hints:
+    - "return response()->json(['pong' => true]);"
+  test_code: |
+    <?php
+
+    namespace Sandbox\Tests\Feature;
+
+    use Sandbox\Solucao;
+    use Sandbox\Tests\TestCase;
+    use Illuminate\Support\Facades\Route;
+
+    class SolucaoTest extends TestCase
+    {
+        public function test_responde_pong(): void
+        {
+            Route::get('/ping', Solucao::class);
+
+            $this->getJson('/ping')
+                ->assertOk()
+                ->assertExactJson(['pong' => true]);
+        }
+    }
+
+- slug: 07-laravel/04-endpoint-saudacao
+  module_slug: 07-laravel
+  module_title: "Laravel"
+  module_order: 7
+  exercise_order: 4
+  title: "Endpoint com parâmetro na rota"
+  difficulty: 3
+  type: http_endpoint
+  tags: ["http", "controller", "parâmetro de rota", "json"]
+  statement_md: |
+    Sua classe `Solucao` recebe um nome pela rota e responde o JSON
+    `{"mensagem": "Ola, NOME!"}`. Implemente `__invoke(string $nome)`.
+    (O teste registra `/ola/{nome}` apontando para a sua classe.)
+  concept_md: "Parâmetros da rota chegam como argumentos do método do controller, na mesma ordem/nome."
+  example: |
+    <?php
+    // Exemplo parecido: ecoar o parâmetro recebido.
+    namespace Sandbox;
+    class Exemplo
+    {
+        public function __invoke(string $texto)
+        {
+            return response()->json(['recebi' => $texto]);
+        }
+    }
+  starter_code: |
+    <?php
+
+    namespace Sandbox;
+
+    class Solucao
+    {
+        public function __invoke(string $nome)
+        {
+            // devolva {"mensagem": "Ola, NOME!"}
+        }
+    }
+  hints:
+    - "return response()->json(['mensagem' => \"Ola, {$nome}!\"]);"
+  test_code: |
+    <?php
+
+    namespace Sandbox\Tests\Feature;
+
+    use Sandbox\Solucao;
+    use Sandbox\Tests\TestCase;
+    use Illuminate\Support\Facades\Route;
+
+    class SolucaoTest extends TestCase
+    {
+        public function test_sauda_com_nome(): void
+        {
+            Route::get('/ola/{nome}', Solucao::class);
+
+            $this->getJson('/ola/Ana')
+                ->assertOk()
+                ->assertExactJson(['mensagem' => 'Ola, Ana!']);
+        }
+
+        public function test_outro_nome(): void
+        {
+            Route::get('/ola/{nome}', Solucao::class);
+
+            $this->getJson('/ola/Bruno')
+                ->assertExactJson(['mensagem' => 'Ola, Bruno!']);
+        }
+    }
+
+- slug: 07-laravel/05-livewire-contador
+  module_slug: 07-laravel
+  module_title: "Laravel"
+  module_order: 7
+  exercise_order: 5
+  title: "Componente Livewire: contador"
+  difficulty: 3
+  type: livewire_component
+  tags: ["livewire", "componente", "propriedade", "ação"]
+  statement_md: |
+    Complete o componente Livewire `Solucao`: o método `incrementar()` deve somar
+    1 na propriedade pública `$count`. (O `render()` já vem pronto.)
+  concept_md: "Num componente Livewire, propriedades públicas guardam o estado e métodos públicos são ações chamadas pela tela."
+  example: |
+    <?php
+    // Exemplo parecido: um método que zera um contador.
+    namespace Sandbox;
+    use Livewire\Component;
+    class Exemplo extends Component
+    {
+        public int $total = 5;
+        public function zerar(): void
+        {
+            $this->total = 0;
+        }
+        public function render() { return '<div></div>'; }
+    }
+  starter_code: |
+    <?php
+
+    namespace Sandbox;
+
+    use Livewire\Component;
+
+    class Solucao extends Component
+    {
+        public int $count = 0;
+
+        public function incrementar(): void
+        {
+            // seu codigo aqui
+        }
+
+        public function render()
+        {
+            return <<<'BLADE'
+            <div>{{ $count }}</div>
+            BLADE;
+        }
+    }
+  hints:
+    - "$this->count++;"
+  test_code: |
+    <?php
+
+    namespace Sandbox\Tests\Feature;
+
+    use Sandbox\Solucao;
+    use Sandbox\Tests\TestCase;
+    use Livewire\Livewire;
+
+    class SolucaoTest extends TestCase
+    {
+        public function test_incrementa(): void
+        {
+            Livewire::test(Solucao::class)
+                ->assertSet('count', 0)
+                ->call('incrementar')
+                ->assertSet('count', 1)
+                ->call('incrementar')
+                ->assertSet('count', 2);
+        }
+    }
+
+- slug: 07-laravel/06-meta-nivel
+  module_slug: 07-laravel
+  module_title: "Laravel"
+  module_order: 7
+  exercise_order: 6
+  title: "Meta-arco: comando de nível do Dojo"
+  difficulty: 4
+  type: artisan_command
+  tags: ["artisan", "laço", "regra do Dojo", "meta-arco"]
+  statement_md: |
+    O próprio Dojo calcula o nível a partir do XP: para alcançar o nível `L` são
+    necessários `100 * (L-1) * L / 2` XP (nível 2 aos 100, nível 3 aos 300,
+    nível 4 aos 600...). Crie o comando `dojo:nivel {xp}` que imprime o nível
+    correspondente a um total de XP. Ex.: `dojo:nivel 300` imprime `3`.
+  concept_md: "É a mesma fórmula que a plataforma usa (App\\Services\\Gamification). Suba o nível enquanto o XP necessário para o próximo couber no total."
+  example: |
+    <?php
+    // Exemplo parecido: quantas vezes 10 cabe em N (subindo de 10 em 10).
+    namespace Sandbox;
+    use Illuminate\Console\Command;
+    class Exemplo extends Command
+    {
+        protected $signature = 'exemplo:quantos {n}';
+        public function handle(): int
+        {
+            $n = (int) $this->argument('n');
+            $q = 0;
+            while (($q + 1) * 10 <= $n) { $q++; }
+            $this->line((string) $q);
+            return self::SUCCESS;
+        }
+    }
+  starter_code: |
+    <?php
+
+    namespace Sandbox;
+
+    use Illuminate\Console\Command;
+
+    class Solucao extends Command
+    {
+        protected $signature = 'dojo:nivel {xp}';
+
+        protected $description = 'Nível do Dojo para um total de XP';
+
+        public function handle(): int
+        {
+            // seu codigo aqui
+
+            return self::SUCCESS;
+        }
+    }
+  hints:
+    - "XP para o nível L: 100 * ($L - 1) * $L / 2."
+    - "$xp = (int) $this->argument('xp'); $nivel = 1; while (100 * $nivel * ($nivel + 1) / 2 <= $xp) { $nivel++; } $this->line((string) $nivel);"
+  test_code: |
+    <?php
+
+    namespace Sandbox\Tests\Feature;
+
+    use Sandbox\Tests\TestCase;
+
+    class SolucaoTest extends TestCase
+    {
+        public function test_niveis(): void
+        {
+            $this->artisan('dojo:nivel 0')->expectsOutput('1');
+            $this->artisan('dojo:nivel 99')->expectsOutput('1');
+            $this->artisan('dojo:nivel 100')->expectsOutput('2');
+            $this->artisan('dojo:nivel 300')->expectsOutput('3');
+            $this->artisan('dojo:nivel 600')->expectsOutput('4');
+        }
+    }
