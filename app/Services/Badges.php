@@ -2,15 +2,16 @@
 
 namespace App\Services;
 
-use App\Models\Exercise;
 use App\Models\Profile;
 use Illuminate\Support\Collection;
 
 class Badges
 {
+    public function __construct(private Curriculum $curriculum) {}
+
     /**
      * Lista de badges com estado (conquistado ou não), derivados do progresso
-     * atual — sem tabela própria.
+     * atual — sem tabela própria. Contagens por GRUPO (mesma trilha do painel).
      *
      * @return Collection<int, array{key:string, emoji:string, label:string, description:string, earned:bool}>
      */
@@ -18,14 +19,16 @@ class Badges
     {
         $profile = Profile::current();
 
-        $exercises = Exercise::with('progress')->get();
-        $total = $exercises->count();
-        $done = $exercises->filter->isCompleted()->count();
+        $all = $this->curriculum->all();
+        $primaries = $this->curriculum->primaries($all);
 
-        // Módulos 100% concluídos.
-        $modulosCompletos = $exercises
+        $total = $primaries->count();
+        $done = $primaries->filter(fn ($p) => $this->curriculum->stateOf($p, $all) === 'concluido')->count();
+
+        // Módulos com todos os grupos concluídos.
+        $modulosCompletos = $primaries
             ->groupBy('module_slug')
-            ->filter(fn ($grupo) => $grupo->every->isCompleted())
+            ->filter(fn ($grupo) => $grupo->every(fn ($p) => $this->curriculum->stateOf($p, $all) === 'concluido'))
             ->count();
 
         $defs = [

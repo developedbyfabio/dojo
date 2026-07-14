@@ -1,0 +1,1848 @@
+# =============================================================================
+# Dojo — VARIAÇÕES dos módulos 02 a 05 (2 por exercício, 58 no total)
+# Mesmo sistema do módulo 01: exercícios-irmãos ligados por `group_slug`,
+# `variation` 2/3, from_scratch, sem `example`. Casos validados. Idempotente por slug.
+# =============================================================================
+
+# ========================= MÓDULO 02 - LAÇOS =========================
+
+- slug: 02-lacos/01-soma-ate-n-v2
+  group_slug: 02-lacos/01-soma-ate-n
+  variation: 2
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 1
+  title: "Soma dos quadrados"
+  from_scratch: true
+  tags: ["laço for", "acumulador", "multiplicação"]
+  function_name: soma_quadrados_ate
+  statement_md: |
+    **A ideia:** some os quadrados de 1 até N — ou seja, 1² + 2² + ... + N².
+
+    **Tecnicamente:** escreva do zero `soma_quadrados_ate(int $n): int`.
+
+    **Exemplos:**
+    - `soma_quadrados_ate(3)` → `14`
+    - `soma_quadrados_ate(4)` → `30`
+    - `soma_quadrados_ate(5)` → `55`
+  starter_code: |
+    <?php
+
+    // Crie a funcao soma_quadrados_ate(int $n): int
+  hints:
+    - "$t = 0; for ($i = 1; $i <= $n; $i++) { $t += $i * $i; } return $t;"
+  test_cases:
+    - { args: [3], expected: 14 }
+    - { args: [1], expected: 1 }
+    - { args: [4], expected: 30 }
+    - { args: [5], expected: 55 }
+
+- slug: 02-lacos/01-soma-ate-n-v3
+  group_slug: 02-lacos/01-soma-ate-n
+  variation: 3
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 1
+  title: "Soma dos ímpares"
+  from_scratch: true
+  tags: ["laço for", "operador % (resto)", "acumulador"]
+  function_name: soma_dos_impares_ate
+  statement_md: |
+    **A ideia:** some apenas os números ímpares de 1 até N.
+
+    **Tecnicamente:** escreva do zero `soma_dos_impares_ate(int $n): int`.
+
+    **Exemplos:**
+    - `soma_dos_impares_ate(10)` → `25`
+    - `soma_dos_impares_ate(5)` → `9`
+    - `soma_dos_impares_ate(2)` → `1`
+  starter_code: |
+    <?php
+
+    // Crie a funcao soma_dos_impares_ate(int $n): int
+  hints:
+    - "for + if ($i % 2 !== 0) { $t += $i; }"
+  test_cases:
+    - { args: [10], expected: 25 }
+    - { args: [5],  expected: 9 }
+    - { args: [1],  expected: 1 }
+    - { args: [2],  expected: 1 }
+
+- slug: 02-lacos/02-fatorial-v2
+  group_slug: 02-lacos/02-fatorial
+  variation: 2
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 2
+  title: "Potência"
+  from_scratch: true
+  tags: ["laço for", "acumulador", "multiplicação"]
+  function_name: potencia
+  statement_md: |
+    **A ideia:** eleve uma base a um expoente, multiplicando a base por ela mesma "expoente" vezes. Qualquer base elevada a 0 é 1.
+
+    **Tecnicamente:** escreva do zero `potencia(int $base, int $exp): int`.
+
+    **Exemplos:**
+    - `potencia(2, 3)` → `8`
+    - `potencia(5, 2)` → `25`
+    - `potencia(2, 0)` → `1`
+  starter_code: |
+    <?php
+
+    // Crie a funcao potencia(int $base, int $exp): int
+  hints:
+    - "$r = 1; for ($i = 1; $i <= $exp; $i++) { $r *= $base; } return $r;"
+  test_cases:
+    - { args: [2, 3], expected: 8 }
+    - { args: [5, 2], expected: 25 }
+    - { args: [2, 0], expected: 1 }
+    - { args: [3, 3], expected: 27 }
+
+- slug: 02-lacos/02-fatorial-v3
+  group_slug: 02-lacos/02-fatorial
+  variation: 3
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 2
+  title: "Produto dos pares"
+  from_scratch: true
+  tags: ["laço for", "operador % (resto)", "multiplicação"]
+  function_name: produto_dos_pares_ate
+  statement_md: |
+    **A ideia:** multiplique os números pares de 1 até N (2 × 4 × 6 …). Sem nenhum par, o resultado é 1.
+
+    **Tecnicamente:** escreva do zero `produto_dos_pares_ate(int $n): int`.
+
+    **Exemplos:**
+    - `produto_dos_pares_ate(6)` → `48`
+    - `produto_dos_pares_ate(4)` → `8`
+    - `produto_dos_pares_ate(2)` → `2`
+  starter_code: |
+    <?php
+
+    // Crie a funcao produto_dos_pares_ate(int $n): int
+  hints:
+    - "Comece $r = 1 e multiplique só os pares."
+  test_cases:
+    - { args: [6], expected: 48 }
+    - { args: [2], expected: 2 }
+    - { args: [4], expected: 8 }
+    - { args: [1], expected: 1 }
+
+- slug: 02-lacos/03-contar-pares-v2
+  group_slug: 02-lacos/03-contar-pares
+  variation: 2
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 3
+  title: "Contar positivos"
+  from_scratch: true
+  tags: ["foreach", "comparação >", "contador"]
+  function_name: contar_positivos
+  statement_md: |
+    **A ideia:** conte quantos números da lista são positivos (maiores que zero).
+
+    **Tecnicamente:** escreva do zero `contar_positivos(array $numeros): int`.
+
+    **Exemplos:**
+    - `contar_positivos([1, -2, 3, -4])` → `2`
+    - `contar_positivos([1, 2, 3])` → `3`
+    - `contar_positivos([-1, -2])` → `0`
+  starter_code: |
+    <?php
+
+    // Crie a funcao contar_positivos(array $numeros): int
+  hints:
+    - "$c = 0; foreach ($numeros as $x) { if ($x > 0) { $c++; } } return $c;"
+  test_cases:
+    - { args: [[1, -2, 3, -4]], expected: 2 }
+    - { args: [[1, 2, 3]],      expected: 3 }
+    - { args: [[-1, -2]],       expected: 0 }
+    - { args: [[]],             expected: 0 }
+
+- slug: 02-lacos/03-contar-pares-v3
+  group_slug: 02-lacos/03-contar-pares
+  variation: 3
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 3
+  title: "Contar zeros"
+  from_scratch: true
+  tags: ["foreach", "comparação ===", "contador"]
+  function_name: contar_zeros
+  statement_md: |
+    **A ideia:** conte quantos elementos da lista são exatamente zero.
+
+    **Tecnicamente:** escreva do zero `contar_zeros(array $numeros): int`.
+
+    **Exemplos:**
+    - `contar_zeros([0, 1, 0, 2, 0])` → `3`
+    - `contar_zeros([1, 2, 3])` → `0`
+    - `contar_zeros([0])` → `1`
+  starter_code: |
+    <?php
+
+    // Crie a funcao contar_zeros(array $numeros): int
+  hints:
+    - "if ($x === 0) { $c++; }"
+  test_cases:
+    - { args: [[0, 1, 0, 2, 0]], expected: 3 }
+    - { args: [[1, 2, 3]],       expected: 0 }
+    - { args: [[0]],             expected: 1 }
+    - { args: [[]],              expected: 0 }
+
+- slug: 02-lacos/04-soma-pares-ate-v2
+  group_slug: 02-lacos/04-soma-pares-ate
+  variation: 2
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 4
+  title: "Soma dos múltiplos de 5"
+  from_scratch: true
+  tags: ["laço for", "operador % (resto)", "acumulador"]
+  function_name: soma_multiplos_de_5_ate
+  statement_md: |
+    **A ideia:** some os múltiplos de 5 de 1 até N (5 + 10 + 15 …).
+
+    **Tecnicamente:** escreva do zero `soma_multiplos_de_5_ate(int $n): int`.
+
+    **Exemplos:**
+    - `soma_multiplos_de_5_ate(20)` → `50`
+    - `soma_multiplos_de_5_ate(10)` → `15`
+    - `soma_multiplos_de_5_ate(5)` → `5`
+  starter_code: |
+    <?php
+
+    // Crie a funcao soma_multiplos_de_5_ate(int $n): int
+  hints:
+    - "for + if ($i % 5 === 0) { $t += $i; }"
+  test_cases:
+    - { args: [20], expected: 50 }
+    - { args: [10], expected: 15 }
+    - { args: [4],  expected: 0 }
+    - { args: [5],  expected: 5 }
+
+- slug: 02-lacos/04-soma-pares-ate-v3
+  group_slug: 02-lacos/04-soma-pares-ate
+  variation: 3
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 4
+  title: "Soma dos múltiplos de 4"
+  from_scratch: true
+  tags: ["laço for", "operador % (resto)", "acumulador"]
+  function_name: soma_multiplos_de_4_ate
+  statement_md: |
+    **A ideia:** some os múltiplos de 4 de 1 até N (4 + 8 + 12 …).
+
+    **Tecnicamente:** escreva do zero `soma_multiplos_de_4_ate(int $n): int`.
+
+    **Exemplos:**
+    - `soma_multiplos_de_4_ate(12)` → `24`
+    - `soma_multiplos_de_4_ate(8)` → `12`
+    - `soma_multiplos_de_4_ate(4)` → `4`
+  starter_code: |
+    <?php
+
+    // Crie a funcao soma_multiplos_de_4_ate(int $n): int
+  hints:
+    - "for + if ($i % 4 === 0) { $t += $i; }"
+  test_cases:
+    - { args: [12], expected: 24 }
+    - { args: [8],  expected: 12 }
+    - { args: [3],  expected: 0 }
+    - { args: [4],  expected: 4 }
+
+- slug: 02-lacos/05-contar-vogais-v2
+  group_slug: 02-lacos/05-contar-vogais
+  variation: 2
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 5
+  title: "Contar uma letra"
+  from_scratch: true
+  tags: ["string", "str_split", "foreach", "comparação"]
+  function_name: contar_letra
+  statement_md: |
+    **A ideia:** conte quantas vezes uma letra aparece num texto.
+
+    **Tecnicamente:** escreva do zero `contar_letra(string $texto, string $letra): int`.
+
+    **Exemplos:**
+    - `contar_letra("banana", "a")` → `3`
+    - `contar_letra("banana", "n")` → `2`
+    - `contar_letra("xyz", "a")` → `0`
+  starter_code: |
+    <?php
+
+    // Crie a funcao contar_letra(string $texto, string $letra): int
+  hints:
+    - "foreach (str_split($texto) as $ch) { if ($ch === $letra) { $c++; } }"
+  test_cases:
+    - { args: ["banana", "a"], expected: 3 }
+    - { args: ["banana", "n"], expected: 2 }
+    - { args: ["xyz", "a"],    expected: 0 }
+    - { args: ["aaa", "a"],    expected: 3 }
+
+- slug: 02-lacos/05-contar-vogais-v3
+  group_slug: 02-lacos/05-contar-vogais
+  variation: 3
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 5
+  title: "Contar espaços"
+  from_scratch: true
+  tags: ["string", "str_split", "foreach"]
+  function_name: contar_espacos
+  statement_md: |
+    **A ideia:** conte quantos espaços em branco há num texto.
+
+    **Tecnicamente:** escreva do zero `contar_espacos(string $texto): int`.
+
+    **Exemplos:**
+    - `contar_espacos("bom dia amigo")` → `2`
+    - `contar_espacos("a b c")` → `2`
+    - `contar_espacos("semespaco")` → `0`
+  starter_code: |
+    <?php
+
+    // Crie a funcao contar_espacos(string $texto): int
+  hints:
+    - "Compare cada caractere com ' ' (um espaço): if ($ch === ' ') { $c++; }"
+  test_cases:
+    - { args: ["bom dia amigo"], expected: 2 }
+    - { args: ["semespaco"],     expected: 0 }
+    - { args: ["a b c"],         expected: 2 }
+    - { args: [""],              expected: 0 }
+
+- slug: 02-lacos/06-maior-da-lista-v2
+  group_slug: 02-lacos/06-maior-da-lista
+  variation: 2
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 6
+  title: "Posição do maior"
+  from_scratch: true
+  tags: ["array", "foreach", "comparação", "índice"]
+  function_name: posicao_do_maior
+  statement_md: |
+    **A ideia:** devolva a POSIÇÃO (índice, começando em 0) do maior número da lista.
+
+    **Tecnicamente:** escreva do zero `posicao_do_maior(array $numeros): int` (a lista nunca vem vazia).
+
+    **Exemplos:**
+    - `posicao_do_maior([3, 1, 2])` → `0`
+    - `posicao_do_maior([1, 5, 2])` → `1`
+    - `posicao_do_maior([1, 2, 9])` → `2`
+  starter_code: |
+    <?php
+
+    // Crie a funcao posicao_do_maior(array $numeros): int
+  hints:
+    - "Guarde o índice do maior; comece em 0 e atualize quando achar um valor maior."
+  test_cases:
+    - { args: [[3, 1, 2]],  expected: 0 }
+    - { args: [[1, 5, 2]],  expected: 1 }
+    - { args: [[1, 2, 9]],  expected: 2 }
+    - { args: [[10]],       expected: 0 }
+
+- slug: 02-lacos/06-maior-da-lista-v3
+  group_slug: 02-lacos/06-maior-da-lista
+  variation: 3
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 6
+  title: "Amplitude"
+  from_scratch: true
+  tags: ["array", "foreach", "maior e menor", "subtração"]
+  function_name: amplitude
+  statement_md: |
+    **A ideia:** a amplitude é a diferença entre o maior e o menor número da lista.
+
+    **Tecnicamente:** escreva do zero `amplitude(array $numeros): int` (nunca vem vazia).
+
+    **Exemplos:**
+    - `amplitude([3, 1, 7])` → `6`
+    - `amplitude([1, 2, 3, 4])` → `3`
+    - `amplitude([5, 5])` → `0`
+  starter_code: |
+    <?php
+
+    // Crie a funcao amplitude(array $numeros): int
+  hints:
+    - "Ache o maior e o menor num único laço e devolva maior - menor."
+  test_cases:
+    - { args: [[3, 1, 7]],    expected: 6 }
+    - { args: [[5, 5]],       expected: 0 }
+    - { args: [[1, 2, 3, 4]], expected: 3 }
+    - { args: [[10]],         expected: 0 }
+
+- slug: 02-lacos/07-media-lista-v2
+  group_slug: 02-lacos/07-media-lista
+  variation: 2
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 7
+  title: "Média dos pares"
+  from_scratch: true
+  tags: ["array", "foreach", "operador % (resto)", "média"]
+  function_name: media_dos_pares
+  statement_md: |
+    **A ideia:** calcule a média apenas dos números pares da lista (sempre há pelo menos um par).
+
+    **Tecnicamente:** escreva do zero `media_dos_pares(array $numeros): float`.
+
+    **Exemplos:**
+    - `media_dos_pares([2, 4, 6])` → `4.0`
+    - `media_dos_pares([1, 2, 3, 4])` → `3.0`
+    - `media_dos_pares([10])` → `10.0`
+  starter_code: |
+    <?php
+
+    // Crie a funcao media_dos_pares(array $numeros): float
+  hints:
+    - "Some os pares e conte quantos são; no fim, divida a soma pela contagem."
+  test_cases:
+    - { args: [[2, 4, 6]],    expected: 4.0 }
+    - { args: [[1, 2, 3, 4]], expected: 3.0 }
+    - { args: [[10]],         expected: 10.0 }
+    - { args: [[2, 2]],       expected: 2.0 }
+
+- slug: 02-lacos/07-media-lista-v3
+  group_slug: 02-lacos/07-media-lista
+  variation: 3
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 7
+  title: "Porcentagem"
+  from_scratch: true
+  tags: ["divisão", "multiplicação", "porcentagem", "float"]
+  function_name: porcentagem
+  statement_md: |
+    **A ideia:** calcule quantos por cento a "parte" representa do "total".
+
+    **Tecnicamente:** escreva do zero `porcentagem(int $parte, int $total): float`, usando `parte / total * 100`.
+
+    **Exemplos:**
+    - `porcentagem(1, 4)` → `25.0`
+    - `porcentagem(1, 2)` → `50.0`
+    - `porcentagem(3, 4)` → `75.0`
+  starter_code: |
+    <?php
+
+    // Crie a funcao porcentagem(int $parte, int $total): float
+  hints:
+    - "return $parte / $total * 100;"
+  test_cases:
+    - { args: [1, 4], expected: 25.0 }
+    - { args: [1, 2], expected: 50.0 }
+    - { args: [3, 4], expected: 75.0 }
+    - { args: [0, 5], expected: 0.0 }
+
+- slug: 02-lacos/08-fizzbuzz-v2
+  group_slug: 02-lacos/08-fizzbuzz
+  variation: 2
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 8
+  title: "Classificar números"
+  from_scratch: true
+  tags: ["array", "foreach", "if / elseif / else", "montar lista"]
+  function_name: classificar_numeros
+  statement_md: |
+    **A ideia:** para cada número da lista, monte uma lista de textos: "positivo", "negativo" ou "zero".
+
+    **Tecnicamente:** escreva do zero `classificar_numeros(array $numeros): array`.
+
+    **Exemplos:**
+    - `classificar_numeros([1, -2, 0])` → `["positivo", "negativo", "zero"]`
+    - `classificar_numeros([5])` → `["positivo"]`
+    - `classificar_numeros([])` → `[]`
+  starter_code: |
+    <?php
+
+    // Crie a funcao classificar_numeros(array $numeros): array
+  hints:
+    - "foreach com if/elseif/else, empilhando o rótulo com $r[] = ..."
+  test_cases:
+    - { args: [[1, -2, 0]], expected: ["positivo", "negativo", "zero"] }
+    - { args: [[5]],        expected: ["positivo"] }
+    - { args: [[]],         expected: [] }
+
+- slug: 02-lacos/08-fizzbuzz-v3
+  group_slug: 02-lacos/08-fizzbuzz
+  variation: 3
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 8
+  title: "Rotular notas"
+  from_scratch: true
+  tags: ["array", "foreach", "if / else", "montar lista"]
+  function_name: rotular_notas
+  statement_md: |
+    **A ideia:** para cada nota da lista, monte uma lista com "aprovado" (6 ou mais) ou "reprovado".
+
+    **Tecnicamente:** escreva do zero `rotular_notas(array $notas): array`.
+
+    **Exemplos:**
+    - `rotular_notas([9, 5, 6])` → `["aprovado", "reprovado", "aprovado"]`
+    - `rotular_notas([10])` → `["aprovado"]`
+    - `rotular_notas([])` → `[]`
+  starter_code: |
+    <?php
+
+    // Crie a funcao rotular_notas(array $notas): array
+  hints:
+    - "$r[] = $n >= 6 ? 'aprovado' : 'reprovado';"
+  test_cases:
+    - { args: [[9, 5, 6]], expected: ["aprovado", "reprovado", "aprovado"] }
+    - { args: [[10]],      expected: ["aprovado"] }
+    - { args: [[]],        expected: [] }
+
+- slug: 02-lacos/09-inverter-texto-v2
+  group_slug: 02-lacos/09-inverter-texto
+  variation: 2
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 9
+  title: "Primeira e última letra"
+  from_scratch: true
+  tags: ["string", "índice de caractere"]
+  function_name: primeira_e_ultima
+  statement_md: |
+    **A ideia:** devolva a primeira e a última letra do texto, juntas (o texto nunca vem vazio).
+
+    **Tecnicamente:** escreva do zero `primeira_e_ultima(string $texto): string`.
+
+    **Exemplos:**
+    - `primeira_e_ultima("php")` → `"pp"`
+    - `primeira_e_ultima("abc")` → `"ac"`
+    - `primeira_e_ultima("sol")` → `"sl"`
+  starter_code: |
+    <?php
+
+    // Crie a funcao primeira_e_ultima(string $texto): string
+  hints:
+    - "A última posição é strlen($texto) - 1: return $texto[0] . $texto[strlen($texto) - 1];"
+  test_cases:
+    - { args: ["php"], expected: "pp" }
+    - { args: ["abc"], expected: "ac" }
+    - { args: ["sol"], expected: "sl" }
+    - { args: ["a"],   expected: "aa" }
+
+- slug: 02-lacos/09-inverter-texto-v3
+  group_slug: 02-lacos/09-inverter-texto
+  variation: 3
+  module_slug: 02-lacos
+  module_title: "Laços"
+  module_order: 2
+  exercise_order: 9
+  title: "Repetir texto"
+  from_scratch: true
+  tags: ["laço for", "string", "concatenação"]
+  function_name: repetir
+  statement_md: |
+    **A ideia:** repita um texto um número de vezes.
+
+    **Tecnicamente:** escreva do zero `repetir(string $texto, int $vezes): string`.
+
+    **Exemplos:**
+    - `repetir("ab", 3)` → `"ababab"`
+    - `repetir("php", 2)` → `"phpphp"`
+    - `repetir("a", 0)` → `""`
+  starter_code: |
+    <?php
+
+    // Crie a funcao repetir(string $texto, int $vezes): string
+  hints:
+    - "$r = ''; for ($i = 1; $i <= $vezes; $i++) { $r .= $texto; } return $r;"
+  test_cases:
+    - { args: ["ab", 3],  expected: "ababab" }
+    - { args: ["x", 1],   expected: "x" }
+    - { args: ["php", 2], expected: "phpphp" }
+    - { args: ["a", 0],   expected: "" }
+
+# ========================= MÓDULO 03 - ARRAYS =========================
+
+- slug: 03-arrays/01-soma-do-array-v2
+  group_slug: 03-arrays/01-soma-do-array
+  variation: 2
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 1
+  title: "Produto do array"
+  from_scratch: true
+  tags: ["array", "foreach", "acumulador", "multiplicação"]
+  function_name: produto_do_array
+  statement_md: |
+    **A ideia:** multiplique todos os elementos da lista. Lista vazia dá 1.
+
+    **Tecnicamente:** escreva do zero `produto_do_array(array $numeros): int`.
+
+    **Exemplos:**
+    - `produto_do_array([1, 2, 3, 4])` → `24`
+    - `produto_do_array([5])` → `5`
+    - `produto_do_array([])` → `1`
+  starter_code: |
+    <?php
+
+    // Crie a funcao produto_do_array(array $numeros): int
+  hints:
+    - "Comece $r = 1 e multiplique cada elemento no laço."
+  test_cases:
+    - { args: [[1, 2, 3, 4]], expected: 24 }
+    - { args: [[]],           expected: 1 }
+    - { args: [[5]],          expected: 5 }
+    - { args: [[2, 3]],       expected: 6 }
+
+- slug: 03-arrays/01-soma-do-array-v3
+  group_slug: 03-arrays/01-soma-do-array
+  variation: 3
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 1
+  title: "Soma dos positivos"
+  from_scratch: true
+  tags: ["array", "foreach", "comparação >", "acumulador"]
+  function_name: soma_dos_positivos
+  statement_md: |
+    **A ideia:** some apenas os números positivos da lista.
+
+    **Tecnicamente:** escreva do zero `soma_dos_positivos(array $numeros): int`.
+
+    **Exemplos:**
+    - `soma_dos_positivos([1, -2, 3, -4])` → `4`
+    - `soma_dos_positivos([1, 2, 3])` → `6`
+    - `soma_dos_positivos([-1, -2])` → `0`
+  starter_code: |
+    <?php
+
+    // Crie a funcao soma_dos_positivos(array $numeros): int
+  hints:
+    - "if ($x > 0) { $t += $x; }"
+  test_cases:
+    - { args: [[1, -2, 3, -4]], expected: 4 }
+    - { args: [[1, 2, 3]],      expected: 6 }
+    - { args: [[-1, -2]],       expected: 0 }
+    - { args: [[]],             expected: 0 }
+
+- slug: 03-arrays/02-contar-maiores-que-v2
+  group_slug: 03-arrays/02-contar-maiores-que
+  variation: 2
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 2
+  title: "Contar menores que"
+  from_scratch: true
+  tags: ["array", "foreach", "comparação <", "contador"]
+  function_name: contar_menores_que
+  statement_md: |
+    **A ideia:** conte quantos elementos da lista são MENORES que o limite.
+
+    **Tecnicamente:** escreva do zero `contar_menores_que(array $numeros, int $limite): int`.
+
+    **Exemplos:**
+    - `contar_menores_que([1, 5, 3, 8, 2], 4)` → `3`
+    - `contar_menores_que([1, 2, 3], 5)` → `3`
+    - `contar_menores_que([10, 20], 5)` → `0`
+  starter_code: |
+    <?php
+
+    // Crie a funcao contar_menores_que(array $numeros, int $limite): int
+  hints:
+    - "if ($x < $limite) { $c++; }"
+  test_cases:
+    - { args: [[1, 5, 3, 8, 2], 4], expected: 3 }
+    - { args: [[1, 2, 3], 5],       expected: 3 }
+    - { args: [[10, 20], 5],        expected: 0 }
+
+- slug: 03-arrays/02-contar-maiores-que-v3
+  group_slug: 03-arrays/02-contar-maiores-que
+  variation: 3
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 2
+  title: "Contar no intervalo"
+  from_scratch: true
+  tags: ["array", "foreach", "comparação", "&& (E)", "contador"]
+  function_name: contar_entre
+  statement_md: |
+    **A ideia:** conte quantos elementos estão entre um mínimo e um máximo (incluindo as pontas).
+
+    **Tecnicamente:** escreva do zero `contar_entre(array $numeros, int $min, int $max): int`.
+
+    **Exemplos:**
+    - `contar_entre([1, 5, 3, 8, 2], 2, 5)` → `3`
+    - `contar_entre([1, 2, 3], 0, 10)` → `3`
+    - `contar_entre([1, 2, 3], 5, 10)` → `0`
+  starter_code: |
+    <?php
+
+    // Crie a funcao contar_entre(array $numeros, int $min, int $max): int
+  hints:
+    - "if ($x >= $min && $x <= $max) { $c++; }"
+  test_cases:
+    - { args: [[1, 5, 3, 8, 2], 2, 5], expected: 3 }
+    - { args: [[1, 2, 3], 0, 10],      expected: 3 }
+    - { args: [[1, 2, 3], 5, 10],      expected: 0 }
+
+- slug: 03-arrays/03-tem-valor-v2
+  group_slug: 03-arrays/03-tem-valor
+  variation: 2
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 3
+  title: "Posição do valor"
+  from_scratch: true
+  tags: ["array", "foreach", "índice", "return antecipado"]
+  function_name: posicao_do_valor
+  statement_md: |
+    **A ideia:** devolva a posição (índice) do valor na lista, ou `-1` se ele não existir.
+
+    **Tecnicamente:** escreva do zero `posicao_do_valor(array $lista, int $valor): int`.
+
+    **Exemplos:**
+    - `posicao_do_valor([10, 20, 30], 20)` → `1`
+    - `posicao_do_valor([10, 20, 30], 10)` → `0`
+    - `posicao_do_valor([10, 20, 30], 99)` → `-1`
+  starter_code: |
+    <?php
+
+    // Crie a funcao posicao_do_valor(array $lista, int $valor): int
+  hints:
+    - "Percorra com foreach ($lista as $i => $x); retorne $i ao achar; se acabar, -1."
+  test_cases:
+    - { args: [[10, 20, 30], 20], expected: 1 }
+    - { args: [[10, 20, 30], 10], expected: 0 }
+    - { args: [[10, 20, 30], 99], expected: -1 }
+    - { args: [[], 5],            expected: -1 }
+
+- slug: 03-arrays/03-tem-valor-v3
+  group_slug: 03-arrays/03-tem-valor
+  variation: 3
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 3
+  title: "Todos iguais a"
+  from_scratch: true
+  tags: ["array", "foreach", "comparação ===", "booleano"]
+  function_name: todos_iguais_a
+  statement_md: |
+    **A ideia:** diga se TODOS os elementos da lista são iguais a um valor. Lista vazia conta como `true`.
+
+    **Tecnicamente:** escreva do zero `todos_iguais_a(array $lista, int $valor): bool`.
+
+    **Exemplos:**
+    - `todos_iguais_a([5, 5, 5], 5)` → `true`
+    - `todos_iguais_a([5, 5, 6], 5)` → `false`
+    - `todos_iguais_a([], 5)` → `true`
+  starter_code: |
+    <?php
+
+    // Crie a funcao todos_iguais_a(array $lista, int $valor): bool
+  hints:
+    - "Retorne false assim que achar um diferente; se o laço terminar, true."
+  test_cases:
+    - { args: [[5, 5, 5], 5], expected: true }
+    - { args: [[5, 5, 6], 5], expected: false }
+    - { args: [[1], 1],       expected: true }
+    - { args: [[], 5],        expected: true }
+
+- slug: 03-arrays/04-filtrar-pares-v2
+  group_slug: 03-arrays/04-filtrar-pares
+  variation: 2
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 4
+  title: "Filtrar ímpares"
+  from_scratch: true
+  tags: ["array", "foreach", "operador % (resto)", "montar lista"]
+  function_name: filtrar_impares
+  statement_md: |
+    **A ideia:** devolva uma nova lista só com os números ímpares, na mesma ordem.
+
+    **Tecnicamente:** escreva do zero `filtrar_impares(array $numeros): array`.
+
+    **Exemplos:**
+    - `filtrar_impares([1, 2, 3, 4, 5, 6])` → `[1, 3, 5]`
+    - `filtrar_impares([1, 3])` → `[1, 3]`
+    - `filtrar_impares([2, 4])` → `[]`
+  starter_code: |
+    <?php
+
+    // Crie a funcao filtrar_impares(array $numeros): array
+  hints:
+    - "$r = []; foreach ($numeros as $x) { if ($x % 2 !== 0) { $r[] = $x; } } return $r;"
+  test_cases:
+    - { args: [[1, 2, 3, 4, 5, 6]], expected: [1, 3, 5] }
+    - { args: [[2, 4]],             expected: [] }
+    - { args: [[1, 3]],             expected: [1, 3] }
+    - { args: [[]],                 expected: [] }
+
+- slug: 03-arrays/04-filtrar-pares-v3
+  group_slug: 03-arrays/04-filtrar-pares
+  variation: 3
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 4
+  title: "Filtrar maiores que"
+  from_scratch: true
+  tags: ["array", "foreach", "comparação >", "montar lista"]
+  function_name: filtrar_maiores_que
+  statement_md: |
+    **A ideia:** devolva uma nova lista só com os elementos maiores que o limite.
+
+    **Tecnicamente:** escreva do zero `filtrar_maiores_que(array $numeros, int $limite): array`.
+
+    **Exemplos:**
+    - `filtrar_maiores_que([1, 5, 3, 8], 4)` → `[5, 8]`
+    - `filtrar_maiores_que([10, 20], 5)` → `[10, 20]`
+    - `filtrar_maiores_que([1, 2], 5)` → `[]`
+  starter_code: |
+    <?php
+
+    // Crie a funcao filtrar_maiores_que(array $numeros, int $limite): array
+  hints:
+    - "if ($x > $limite) { $r[] = $x; }"
+  test_cases:
+    - { args: [[1, 5, 3, 8], 4], expected: [5, 8] }
+    - { args: [[1, 2], 5],       expected: [] }
+    - { args: [[10, 20], 5],     expected: [10, 20] }
+    - { args: [[], 3],           expected: [] }
+
+- slug: 03-arrays/05-dobrar-valores-v2
+  group_slug: 03-arrays/05-dobrar-valores
+  variation: 2
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 5
+  title: "Triplicar valores"
+  from_scratch: true
+  tags: ["array", "foreach", "multiplicação", "montar lista"]
+  function_name: triplicar_valores
+  statement_md: |
+    **A ideia:** devolva uma nova lista com cada número multiplicado por 3.
+
+    **Tecnicamente:** escreva do zero `triplicar_valores(array $numeros): array`.
+
+    **Exemplos:**
+    - `triplicar_valores([1, 2, 3])` → `[3, 6, 9]`
+    - `triplicar_valores([5])` → `[15]`
+    - `triplicar_valores([-1, 0, 1])` → `[-3, 0, 3]`
+  starter_code: |
+    <?php
+
+    // Crie a funcao triplicar_valores(array $numeros): array
+  hints:
+    - "$r[] = $x * 3;"
+  test_cases:
+    - { args: [[1, 2, 3]],  expected: [3, 6, 9] }
+    - { args: [[]],         expected: [] }
+    - { args: [[5]],        expected: [15] }
+    - { args: [[-1, 0, 1]], expected: [-3, 0, 3] }
+
+- slug: 03-arrays/05-dobrar-valores-v3
+  group_slug: 03-arrays/05-dobrar-valores
+  variation: 3
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 5
+  title: "Elevar ao quadrado"
+  from_scratch: true
+  tags: ["array", "foreach", "multiplicação", "montar lista"]
+  function_name: elevar_ao_quadrado
+  statement_md: |
+    **A ideia:** devolva uma nova lista com cada número elevado ao quadrado (multiplicado por ele mesmo).
+
+    **Tecnicamente:** escreva do zero `elevar_ao_quadrado(array $numeros): array`.
+
+    **Exemplos:**
+    - `elevar_ao_quadrado([1, 2, 3])` → `[1, 4, 9]`
+    - `elevar_ao_quadrado([4])` → `[16]`
+    - `elevar_ao_quadrado([-2, 3])` → `[4, 9]`
+  starter_code: |
+    <?php
+
+    // Crie a funcao elevar_ao_quadrado(array $numeros): array
+  hints:
+    - "$r[] = $x * $x;"
+  test_cases:
+    - { args: [[1, 2, 3]], expected: [1, 4, 9] }
+    - { args: [[]],        expected: [] }
+    - { args: [[4]],       expected: [16] }
+    - { args: [[-2, 3]],   expected: [4, 9] }
+
+- slug: 03-arrays/06-menor-valor-v2
+  group_slug: 03-arrays/06-menor-valor
+  variation: 2
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 6
+  title: "Soma do maior e do menor"
+  from_scratch: true
+  tags: ["array", "foreach", "maior e menor", "soma"]
+  function_name: soma_do_maior_e_menor
+  statement_md: |
+    **A ideia:** some o maior com o menor número da lista (nunca vem vazia).
+
+    **Tecnicamente:** escreva do zero `soma_do_maior_e_menor(array $numeros): int`.
+
+    **Exemplos:**
+    - `soma_do_maior_e_menor([3, 1, 7])` → `8`
+    - `soma_do_maior_e_menor([1, 2, 3, 4])` → `5`
+    - `soma_do_maior_e_menor([5, 5])` → `10`
+  starter_code: |
+    <?php
+
+    // Crie a funcao soma_do_maior_e_menor(array $numeros): int
+  hints:
+    - "Ache o maior e o menor num laço e devolva a soma dos dois."
+  test_cases:
+    - { args: [[3, 1, 7]],    expected: 8 }
+    - { args: [[5, 5]],       expected: 10 }
+    - { args: [[1, 2, 3, 4]], expected: 5 }
+    - { args: [[10]],         expected: 20 }
+
+- slug: 03-arrays/06-menor-valor-v3
+  group_slug: 03-arrays/06-menor-valor
+  variation: 3
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 6
+  title: "Quantos são o menor"
+  from_scratch: true
+  tags: ["array", "foreach", "menor até agora", "contador"]
+  function_name: quantos_iguais_ao_menor
+  statement_md: |
+    **A ideia:** descubra o menor valor da lista e conte quantas vezes ele aparece.
+
+    **Tecnicamente:** escreva do zero `quantos_iguais_ao_menor(array $numeros): int` (nunca vem vazia).
+
+    **Exemplos:**
+    - `quantos_iguais_ao_menor([1, 3, 1, 2])` → `2`
+    - `quantos_iguais_ao_menor([5, 5, 5])` → `3`
+    - `quantos_iguais_ao_menor([1, 2, 3])` → `1`
+  starter_code: |
+    <?php
+
+    // Crie a funcao quantos_iguais_ao_menor(array $numeros): int
+  hints:
+    - "Primeiro ache o menor (um laço); depois conte quantos são iguais a ele (outro laço)."
+  test_cases:
+    - { args: [[1, 3, 1, 2]], expected: 2 }
+    - { args: [[5, 5, 5]],    expected: 3 }
+    - { args: [[1, 2, 3]],    expected: 1 }
+    - { args: [[4]],          expected: 1 }
+
+- slug: 03-arrays/07-contar-ocorrencias-v2
+  group_slug: 03-arrays/07-contar-ocorrencias
+  variation: 2
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 7
+  title: "Contar diferentes de"
+  from_scratch: true
+  tags: ["array", "foreach", "comparação !==", "contador"]
+  function_name: contar_diferentes_de
+  statement_md: |
+    **A ideia:** conte quantos elementos são DIFERENTES de um valor.
+
+    **Tecnicamente:** escreva do zero `contar_diferentes_de(array $lista, int $valor): int`.
+
+    **Exemplos:**
+    - `contar_diferentes_de([1, 2, 2, 3, 2], 2)` → `2`
+    - `contar_diferentes_de([1, 1, 1], 1)` → `0`
+    - `contar_diferentes_de([5], 9)` → `1`
+  starter_code: |
+    <?php
+
+    // Crie a funcao contar_diferentes_de(array $lista, int $valor): int
+  hints:
+    - "O diferente é !==: if ($x !== $valor) { $c++; }"
+  test_cases:
+    - { args: [[1, 2, 2, 3, 2], 2], expected: 2 }
+    - { args: [[1, 1, 1], 1],       expected: 0 }
+    - { args: [[5], 9],             expected: 1 }
+    - { args: [[], 1],              expected: 0 }
+
+- slug: 03-arrays/07-contar-ocorrencias-v3
+  group_slug: 03-arrays/07-contar-ocorrencias
+  variation: 3
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 7
+  title: "Frequência do primeiro"
+  from_scratch: true
+  tags: ["array", "foreach", "comparação ===", "contador"]
+  function_name: frequencia_do_primeiro
+  statement_md: |
+    **A ideia:** conte quantas vezes o PRIMEIRO elemento da lista aparece nela (nunca vem vazia).
+
+    **Tecnicamente:** escreva do zero `frequencia_do_primeiro(array $lista): int`.
+
+    **Exemplos:**
+    - `frequencia_do_primeiro([2, 1, 2, 3, 2])` → `3`
+    - `frequencia_do_primeiro([5, 5, 5])` → `3`
+    - `frequencia_do_primeiro([1, 2, 3])` → `1`
+  starter_code: |
+    <?php
+
+    // Crie a funcao frequencia_do_primeiro(array $lista): int
+  hints:
+    - "Guarde $lista[0] como referência e conte quantos são iguais a ele."
+  test_cases:
+    - { args: [[2, 1, 2, 3, 2]], expected: 3 }
+    - { args: [[5, 5, 5]],       expected: 3 }
+    - { args: [[1, 2, 3]],       expected: 1 }
+    - { args: [[9]],             expected: 1 }
+
+- slug: 03-arrays/08-juntar-nomes-v2
+  group_slug: 03-arrays/08-juntar-nomes
+  variation: 2
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 8
+  title: "Juntar com barra"
+  from_scratch: true
+  tags: ["array", "implode", "string"]
+  function_name: juntar_com_barra
+  statement_md: |
+    **A ideia:** junte os itens da lista separados por " / ". Lista vazia vira `""`.
+
+    **Tecnicamente:** escreva do zero `juntar_com_barra(array $itens): string`.
+
+    **Exemplos:**
+    - `juntar_com_barra(["a", "b"])` → `"a / b"`
+    - `juntar_com_barra(["x"])` → `"x"`
+    - `juntar_com_barra([])` → `""`
+  starter_code: |
+    <?php
+
+    // Crie a funcao juntar_com_barra(array $itens): string
+  hints:
+    - "return implode(' / ', $itens);"
+  test_cases:
+    - { args: [["a", "b"]], expected: "a / b" }
+    - { args: [["x"]],      expected: "x" }
+    - { args: [[]],         expected: "" }
+
+- slug: 03-arrays/08-juntar-nomes-v3
+  group_slug: 03-arrays/08-juntar-nomes
+  variation: 3
+  module_slug: 03-arrays
+  module_title: "Arrays"
+  module_order: 3
+  exercise_order: 8
+  title: "Frase final"
+  from_scratch: true
+  tags: ["array", "implode", "string", "concatenação"]
+  function_name: frase_final
+  statement_md: |
+    **A ideia:** junte as palavras separadas por espaço e termine com um ponto final. Lista vazia vira `""`.
+
+    **Tecnicamente:** escreva do zero `frase_final(array $palavras): string`.
+
+    **Exemplos:**
+    - `frase_final(["ola", "mundo"])` → `"ola mundo."`
+    - `frase_final(["oi"])` → `"oi."`
+    - `frase_final([])` → `""`
+  starter_code: |
+    <?php
+
+    // Crie a funcao frase_final(array $palavras): string
+  hints:
+    - "Se a lista estiver vazia, devolva ''. Senão, implode(' ', ...) e concatene '.'."
+  test_cases:
+    - { args: [["ola", "mundo"]], expected: "ola mundo." }
+    - { args: [["oi"]],           expected: "oi." }
+    - { args: [[]],               expected: "" }
+
+# ========================= MÓDULO 04 - FUNÇÕES =========================
+
+- slug: 04-funcoes/01-saudacao-v2
+  group_slug: 04-funcoes/01-saudacao
+  variation: 2
+  module_slug: 04-funcoes
+  module_title: "Funções"
+  module_order: 4
+  exercise_order: 1
+  title: "Boas-vindas"
+  from_scratch: true
+  tags: ["função", "parâmetro", "string", "interpolação"]
+  function_name: bem_vindo
+  statement_md: |
+    **A ideia:** devolva `"Bem-vindo(a), NOME!"`.
+
+    **Tecnicamente:** escreva do zero `bem_vindo(string $nome): string`.
+
+    **Exemplos:**
+    - `bem_vindo("Fabio")` → `"Bem-vindo(a), Fabio!"`
+    - `bem_vindo("Ana")` → `"Bem-vindo(a), Ana!"`
+  starter_code: |
+    <?php
+
+    // Crie a funcao bem_vindo(string $nome): string
+  hints:
+    - "return \"Bem-vindo(a), {$nome}!\";"
+  test_cases:
+    - { args: ["Fabio"], expected: "Bem-vindo(a), Fabio!" }
+    - { args: ["Ana"],   expected: "Bem-vindo(a), Ana!" }
+
+- slug: 04-funcoes/01-saudacao-v3
+  group_slug: 04-funcoes/01-saudacao
+  variation: 3
+  module_slug: 04-funcoes
+  module_title: "Funções"
+  module_order: 4
+  exercise_order: 1
+  title: "E-mail padrão"
+  from_scratch: true
+  tags: ["função", "parâmetro", "string", "concatenação"]
+  function_name: email_padrao
+  statement_md: |
+    **A ideia:** monte um e-mail juntando o nome de usuário com `"@empresa.com"`.
+
+    **Tecnicamente:** escreva do zero `email_padrao(string $usuario): string`.
+
+    **Exemplos:**
+    - `email_padrao("fabio")` → `"fabio@empresa.com"`
+    - `email_padrao("ana")` → `"ana@empresa.com"`
+  starter_code: |
+    <?php
+
+    // Crie a funcao email_padrao(string $usuario): string
+  hints:
+    - "return \"{$usuario}@empresa.com\";"
+  test_cases:
+    - { args: ["fabio"], expected: "fabio@empresa.com" }
+    - { args: ["ana"],   expected: "ana@empresa.com" }
+
+- slug: 04-funcoes/02-area-retangulo-v2
+  group_slug: 04-funcoes/02-area-retangulo
+  variation: 2
+  module_slug: 04-funcoes
+  module_title: "Funções"
+  module_order: 4
+  exercise_order: 2
+  title: "Área do triângulo"
+  from_scratch: true
+  tags: ["função", "parâmetros", "fórmula", "float"]
+  function_name: area_triangulo
+  statement_md: |
+    **A ideia:** a área de um triângulo é a base × altura ÷ 2.
+
+    **Tecnicamente:** escreva do zero `area_triangulo(float $base, float $altura): float`.
+
+    **Exemplos:**
+    - `area_triangulo(4.0, 3.0)` → `6.0`
+    - `area_triangulo(10.0, 2.0)` → `10.0`
+    - `area_triangulo(5.0, 5.0)` → `12.5`
+  starter_code: |
+    <?php
+
+    // Crie a funcao area_triangulo(float $base, float $altura): float
+  hints:
+    - "return $base * $altura / 2;"
+  test_cases:
+    - { args: [4.0, 3.0],  expected: 6.0 }
+    - { args: [10.0, 2.0], expected: 10.0 }
+    - { args: [5.0, 5.0],  expected: 12.5 }
+
+- slug: 04-funcoes/02-area-retangulo-v3
+  group_slug: 04-funcoes/02-area-retangulo
+  variation: 3
+  module_slug: 04-funcoes
+  module_title: "Funções"
+  module_order: 4
+  exercise_order: 2
+  title: "Perímetro do retângulo"
+  from_scratch: true
+  tags: ["função", "parâmetros", "fórmula", "float"]
+  function_name: perimetro_retangulo
+  statement_md: |
+    **A ideia:** o perímetro de um retângulo é 2 × (largura + altura).
+
+    **Tecnicamente:** escreva do zero `perimetro_retangulo(float $largura, float $altura): float`.
+
+    **Exemplos:**
+    - `perimetro_retangulo(2.0, 3.0)` → `10.0`
+    - `perimetro_retangulo(5.0, 5.0)` → `20.0`
+    - `perimetro_retangulo(1.0, 4.0)` → `10.0`
+  starter_code: |
+    <?php
+
+    // Crie a funcao perimetro_retangulo(float $largura, float $altura): float
+  hints:
+    - "return 2 * ($largura + $altura);"
+  test_cases:
+    - { args: [2.0, 3.0], expected: 10.0 }
+    - { args: [5.0, 5.0], expected: 20.0 }
+    - { args: [1.0, 4.0], expected: 10.0 }
+
+- slug: 04-funcoes/03-celsius-para-fahrenheit-v2
+  group_slug: 04-funcoes/03-celsius-para-fahrenheit
+  variation: 2
+  module_slug: 04-funcoes
+  module_title: "Funções"
+  module_order: 4
+  exercise_order: 3
+  title: "Fahrenheit para Celsius"
+  from_scratch: true
+  tags: ["função", "fórmula", "ordem das operações", "float"]
+  function_name: fahrenheit_para_celsius
+  statement_md: |
+    **A ideia:** converta de Fahrenheit para Celsius, com a fórmula C = (F − 32) × 5 / 9.
+
+    **Tecnicamente:** escreva do zero `fahrenheit_para_celsius(float $f): float`.
+
+    **Exemplos:**
+    - `fahrenheit_para_celsius(32.0)` → `0.0`
+    - `fahrenheit_para_celsius(212.0)` → `100.0`
+    - `fahrenheit_para_celsius(98.6)` → `37.0`
+  starter_code: |
+    <?php
+
+    // Crie a funcao fahrenheit_para_celsius(float $f): float
+  hints:
+    - "Os parênteses importam: return ($f - 32) * 5 / 9;"
+  test_cases:
+    - { args: [32.0],  expected: 0.0 }
+    - { args: [212.0], expected: 100.0 }
+    - { args: [98.6],  expected: 37.0 }
+    - { args: [-40.0], expected: -40.0 }
+
+- slug: 04-funcoes/03-celsius-para-fahrenheit-v3
+  group_slug: 04-funcoes/03-celsius-para-fahrenheit
+  variation: 3
+  module_slug: 04-funcoes
+  module_title: "Funções"
+  module_order: 4
+  exercise_order: 3
+  title: "Média final ponderada"
+  from_scratch: true
+  tags: ["função", "fórmula", "pesos", "float"]
+  function_name: media_final
+  statement_md: |
+    **A ideia:** a média final vale 70% da prova e 30% do trabalho: prova × 0,7 + trabalho × 0,3.
+
+    **Tecnicamente:** escreva do zero `media_final(float $prova, float $trabalho): float`.
+
+    **Exemplos:**
+    - `media_final(10.0, 10.0)` → `10.0`
+    - `media_final(8.0, 10.0)` → `8.6`
+    - `media_final(10.0, 0.0)` → `7.0`
+  starter_code: |
+    <?php
+
+    // Crie a funcao media_final(float $prova, float $trabalho): float
+  hints:
+    - "return $prova * 0.7 + $trabalho * 0.3;"
+  test_cases:
+    - { args: [10.0, 10.0], expected: 10.0 }
+    - { args: [8.0, 10.0],  expected: 8.6 }
+    - { args: [0.0, 10.0],  expected: 3.0 }
+    - { args: [10.0, 0.0],  expected: 7.0 }
+
+- slug: 04-funcoes/04-soma-intervalo-v2
+  group_slug: 04-funcoes/04-soma-intervalo
+  variation: 2
+  module_slug: 04-funcoes
+  module_title: "Funções"
+  module_order: 4
+  exercise_order: 4
+  title: "Contar inteiros"
+  from_scratch: true
+  tags: ["função", "laço for", "contador"]
+  function_name: contar_inteiros
+  statement_md: |
+    **A ideia:** conte quantos números inteiros existem de A até B, incluindo os dois.
+
+    **Tecnicamente:** escreva do zero `contar_inteiros(int $a, int $b): int`.
+
+    **Exemplos:**
+    - `contar_inteiros(1, 5)` → `5`
+    - `contar_inteiros(3, 3)` → `1`
+    - `contar_inteiros(10, 12)` → `3`
+  starter_code: |
+    <?php
+
+    // Crie a funcao contar_inteiros(int $a, int $b): int
+  hints:
+    - "for de $a até $b, contando 1 a cada volta."
+  test_cases:
+    - { args: [1, 5],   expected: 5 }
+    - { args: [3, 3],   expected: 1 }
+    - { args: [10, 12], expected: 3 }
+    - { args: [0, 4],   expected: 5 }
+
+- slug: 04-funcoes/04-soma-intervalo-v3
+  group_slug: 04-funcoes/04-soma-intervalo
+  variation: 3
+  module_slug: 04-funcoes
+  module_title: "Funções"
+  module_order: 4
+  exercise_order: 4
+  title: "Soma dos pares no intervalo"
+  from_scratch: true
+  tags: ["função", "laço for", "operador % (resto)", "acumulador"]
+  function_name: soma_dos_pares_no_intervalo
+  statement_md: |
+    **A ideia:** some apenas os números pares de A até B.
+
+    **Tecnicamente:** escreva do zero `soma_dos_pares_no_intervalo(int $a, int $b): int`.
+
+    **Exemplos:**
+    - `soma_dos_pares_no_intervalo(1, 5)` → `6`
+    - `soma_dos_pares_no_intervalo(1, 10)` → `30`
+    - `soma_dos_pares_no_intervalo(2, 2)` → `2`
+  starter_code: |
+    <?php
+
+    // Crie a funcao soma_dos_pares_no_intervalo(int $a, int $b): int
+  hints:
+    - "for de $a a $b, if ($i % 2 === 0) { $t += $i; }"
+  test_cases:
+    - { args: [1, 5],  expected: 6 }
+    - { args: [2, 2],  expected: 2 }
+    - { args: [1, 10], expected: 30 }
+    - { args: [1, 1],  expected: 0 }
+
+- slug: 04-funcoes/05-eh-primo-v2
+  group_slug: 04-funcoes/05-eh-primo
+  variation: 2
+  module_slug: 04-funcoes
+  module_title: "Funções"
+  module_order: 4
+  exercise_order: 5
+  title: "Primeiro negativo"
+  from_scratch: true
+  tags: ["função", "foreach", "return antecipado"]
+  function_name: primeiro_negativo
+  statement_md: |
+    **A ideia:** devolva o PRIMEIRO número negativo da lista, ou `0` se não houver nenhum.
+
+    **Tecnicamente:** escreva do zero `primeiro_negativo(array $numeros): int`.
+
+    **Exemplos:**
+    - `primeiro_negativo([1, 2, -3, 4])` → `-3`
+    - `primeiro_negativo([5, -1])` → `-1`
+    - `primeiro_negativo([1, 2, 3])` → `0`
+  starter_code: |
+    <?php
+
+    // Crie a funcao primeiro_negativo(array $numeros): int
+  hints:
+    - "Retorne o número assim que achar um negativo; se o laço acabar, retorne 0."
+  test_cases:
+    - { args: [[1, 2, -3, 4]], expected: -3 }
+    - { args: [[5, -1]],       expected: -1 }
+    - { args: [[1, 2, 3]],     expected: 0 }
+    - { args: [[]],            expected: 0 }
+
+- slug: 04-funcoes/05-eh-primo-v3
+  group_slug: 04-funcoes/05-eh-primo
+  variation: 3
+  module_slug: 04-funcoes
+  module_title: "Funções"
+  module_order: 4
+  exercise_order: 5
+  title: "Quadrado perfeito"
+  from_scratch: true
+  tags: ["função", "laço for", "multiplicação", "booleano"]
+  function_name: quadrado_perfeito
+  statement_md: |
+    **A ideia:** um quadrado perfeito é um número que é o quadrado de um inteiro (0, 1, 4, 9, 16 …). Diga se o número é um quadrado perfeito.
+
+    **Tecnicamente:** escreva do zero `quadrado_perfeito(int $n): bool`.
+
+    **Exemplos:**
+    - `quadrado_perfeito(9)` → `true`
+    - `quadrado_perfeito(16)` → `true`
+    - `quadrado_perfeito(10)` → `false`
+  starter_code: |
+    <?php
+
+    // Crie a funcao quadrado_perfeito(int $n): bool
+  hints:
+    - "Teste i × i para i de 0 em diante; se algum i × i for igual a $n, é quadrado perfeito."
+  test_cases:
+    - { args: [9],  expected: true }
+    - { args: [16], expected: true }
+    - { args: [10], expected: false }
+    - { args: [1],  expected: true }
+    - { args: [0],  expected: true }
+
+- slug: 04-funcoes/06-preco-final-v2
+  group_slug: 04-funcoes/06-preco-final
+  variation: 2
+  module_slug: 04-funcoes
+  module_title: "Funções"
+  module_order: 4
+  exercise_order: 6
+  title: "Valor da parcela"
+  from_scratch: true
+  tags: ["função", "parâmetro opcional", "divisão", "float"]
+  function_name: preco_parcelado
+  statement_md: |
+    **A ideia:** divida um total em parcelas iguais e devolva o valor de cada parcela. O número de parcelas é opcional (padrão 1).
+
+    **Tecnicamente:** escreva do zero `preco_parcelado(float $total, int $parcelas = 1): float`.
+
+    **Exemplos:**
+    - `preco_parcelado(100.0, 4)` → `25.0`
+    - `preco_parcelado(100.0, 2)` → `50.0`
+    - `preco_parcelado(90.0)` → `90.0`
+  starter_code: |
+    <?php
+
+    // Crie a funcao preco_parcelado(float $total, int $parcelas = 1): float
+  hints:
+    - "return $total / $parcelas;"
+  test_cases:
+    - { args: [100.0, 4], expected: 25.0 }
+    - { args: [100.0, 2], expected: 50.0 }
+    - { args: [90.0],     expected: 90.0 }
+    - { args: [300.0, 3], expected: 100.0 }
+
+- slug: 04-funcoes/06-preco-final-v3
+  group_slug: 04-funcoes/06-preco-final
+  variation: 3
+  module_slug: 04-funcoes
+  module_title: "Funções"
+  module_order: 4
+  exercise_order: 6
+  title: "Converter moeda"
+  from_scratch: true
+  tags: ["função", "parâmetro opcional", "multiplicação", "float"]
+  function_name: converter_moeda
+  statement_md: |
+    **A ideia:** converta um valor multiplicando pela cotação. A cotação é opcional (padrão 5.0).
+
+    **Tecnicamente:** escreva do zero `converter_moeda(float $valor, float $cotacao = 5.0): float`.
+
+    **Exemplos:**
+    - `converter_moeda(10.0, 6.0)` → `60.0`
+    - `converter_moeda(10.0)` → `50.0`
+    - `converter_moeda(2.0, 5.5)` → `11.0`
+  starter_code: |
+    <?php
+
+    // Crie a funcao converter_moeda(float $valor, float $cotacao = 5.0): float
+  hints:
+    - "return $valor * $cotacao;"
+  test_cases:
+    - { args: [10.0, 6.0], expected: 60.0 }
+    - { args: [10.0],      expected: 50.0 }
+    - { args: [0.0, 5.0],  expected: 0.0 }
+    - { args: [2.0, 5.5],  expected: 11.0 }
+
+# ========================= MÓDULO 05 - STRINGS =========================
+
+- slug: 05-strings/01-gritar-v2
+  group_slug: 05-strings/01-gritar
+  variation: 2
+  module_slug: 05-strings
+  module_title: "Strings"
+  module_order: 5
+  exercise_order: 1
+  title: "Sussurrar"
+  from_scratch: true
+  tags: ["string", "strtolower"]
+  function_name: sussurrar
+  statement_md: |
+    **A ideia:** devolva o texto todo em letras minúsculas.
+
+    **Tecnicamente:** escreva do zero `sussurrar(string $texto): string`.
+
+    **Exemplos:**
+    - `sussurrar("PHP")` → `"php"`
+    - `sussurrar("BOM DIA")` → `"bom dia"`
+  starter_code: |
+    <?php
+
+    // Crie a funcao sussurrar(string $texto): string
+  hints:
+    - "return strtolower($texto);"
+  test_cases:
+    - { args: ["PHP"],     expected: "php" }
+    - { args: ["BOM DIA"], expected: "bom dia" }
+    - { args: [""],        expected: "" }
+
+- slug: 05-strings/01-gritar-v3
+  group_slug: 05-strings/01-gritar
+  variation: 3
+  module_slug: 05-strings
+  module_title: "Strings"
+  module_order: 5
+  exercise_order: 1
+  title: "Primeira maiúscula"
+  from_scratch: true
+  tags: ["string", "ucfirst"]
+  function_name: primeira_maiuscula
+  statement_md: |
+    **A ideia:** deixe só a primeira letra do texto maiúscula, mantendo o resto como está.
+
+    **Tecnicamente:** escreva do zero `primeira_maiuscula(string $texto): string`.
+
+    **Exemplos:**
+    - `primeira_maiuscula("php")` → `"Php"`
+    - `primeira_maiuscula("bom dia")` → `"Bom dia"`
+  starter_code: |
+    <?php
+
+    // Crie a funcao primeira_maiuscula(string $texto): string
+  hints:
+    - "A função ucfirst() faz exatamente isso: return ucfirst($texto);"
+  test_cases:
+    - { args: ["php"],     expected: "Php" }
+    - { args: ["bom dia"], expected: "Bom dia" }
+    - { args: [""],        expected: "" }
+
+- slug: 05-strings/02-primeiro-nome-v2
+  group_slug: 05-strings/02-primeiro-nome
+  variation: 2
+  module_slug: 05-strings
+  module_title: "Strings"
+  module_order: 5
+  exercise_order: 2
+  title: "Último nome"
+  from_scratch: true
+  tags: ["string", "explode", "array", "índice"]
+  function_name: ultimo_nome
+  statement_md: |
+    **A ideia:** devolva o último nome (a última palavra) de um nome completo.
+
+    **Tecnicamente:** escreva do zero `ultimo_nome(string $nome_completo): string`.
+
+    **Exemplos:**
+    - `ultimo_nome("Fabio Henrique Silva")` → `"Silva"`
+    - `ultimo_nome("Joao Souza")` → `"Souza"`
+    - `ultimo_nome("Ana")` → `"Ana"`
+  starter_code: |
+    <?php
+
+    // Crie a funcao ultimo_nome(string $nome_completo): string
+  hints:
+    - "$p = explode(' ', $nome_completo); return $p[count($p) - 1];"
+  test_cases:
+    - { args: ["Fabio Henrique Silva"], expected: "Silva" }
+    - { args: ["Ana"],                  expected: "Ana" }
+    - { args: ["Joao Souza"],           expected: "Souza" }
+
+- slug: 05-strings/02-primeiro-nome-v3
+  group_slug: 05-strings/02-primeiro-nome
+  variation: 3
+  module_slug: 05-strings
+  module_title: "Strings"
+  module_order: 5
+  exercise_order: 2
+  title: "Quantas palavras"
+  from_scratch: true
+  tags: ["string", "explode", "count"]
+  function_name: quantas_palavras
+  statement_md: |
+    **A ideia:** conte quantas palavras há numa frase (as palavras são separadas por espaço).
+
+    **Tecnicamente:** escreva do zero `quantas_palavras(string $frase): int`.
+
+    **Exemplos:**
+    - `quantas_palavras("bom dia amigo")` → `3`
+    - `quantas_palavras("a b c d")` → `4`
+    - `quantas_palavras("php")` → `1`
+  starter_code: |
+    <?php
+
+    // Crie a funcao quantas_palavras(string $frase): int
+  hints:
+    - "return count(explode(' ', $frase));"
+  test_cases:
+    - { args: ["bom dia amigo"], expected: 3 }
+    - { args: ["php"],           expected: 1 }
+    - { args: ["a b c d"],       expected: 4 }
+
+- slug: 05-strings/03-comeca-com-v2
+  group_slug: 05-strings/03-comeca-com
+  variation: 2
+  module_slug: 05-strings
+  module_title: "Strings"
+  module_order: 5
+  exercise_order: 3
+  title: "Contém"
+  from_scratch: true
+  tags: ["string", "str_contains", "booleano"]
+  function_name: contem
+  statement_md: |
+    **A ideia:** diga se um texto contém um certo pedaço em qualquer posição.
+
+    **Tecnicamente:** escreva do zero `contem(string $texto, string $parte): bool`.
+
+    **Exemplos:**
+    - `contem("Laravel", "rav")` → `true`
+    - `contem("PHP", "xyz")` → `false`
+    - `contem("hello", "hello")` → `true`
+  starter_code: |
+    <?php
+
+    // Crie a funcao contem(string $texto, string $parte): bool
+  hints:
+    - "return str_contains($texto, $parte);"
+  test_cases:
+    - { args: ["Laravel", "rav"],   expected: true }
+    - { args: ["PHP", "xyz"],       expected: false }
+    - { args: ["abc", ""],          expected: true }
+    - { args: ["hello", "hello"],   expected: true }
+
+- slug: 05-strings/03-comeca-com-v3
+  group_slug: 05-strings/03-comeca-com
+  variation: 3
+  module_slug: 05-strings
+  module_title: "Strings"
+  module_order: 5
+  exercise_order: 3
+  title: "URL segura"
+  from_scratch: true
+  tags: ["string", "str_starts_with", "booleano"]
+  function_name: eh_url_segura
+  statement_md: |
+    **A ideia:** uma URL é "segura" quando começa com `https://`. Diga se a URL é segura.
+
+    **Tecnicamente:** escreva do zero `eh_url_segura(string $url): bool`.
+
+    **Exemplos:**
+    - `eh_url_segura("https://x.com")` → `true`
+    - `eh_url_segura("http://x.com")` → `false`
+    - `eh_url_segura("ftp://x")` → `false`
+  starter_code: |
+    <?php
+
+    // Crie a funcao eh_url_segura(string $url): bool
+  hints:
+    - "return str_starts_with($url, 'https://');"
+  test_cases:
+    - { args: ["https://x.com"], expected: true }
+    - { args: ["http://x.com"],  expected: false }
+    - { args: ["https://a"],     expected: true }
+    - { args: ["ftp://x"],       expected: false }
+
+- slug: 05-strings/04-iniciais-v2
+  group_slug: 05-strings/04-iniciais
+  variation: 2
+  module_slug: 05-strings
+  module_title: "Strings"
+  module_order: 5
+  exercise_order: 4
+  title: "Primeira letra de cada"
+  from_scratch: true
+  tags: ["string", "explode", "foreach", "índice"]
+  function_name: primeira_letra_de_cada
+  statement_md: |
+    **A ideia:** junte a primeira letra de cada palavra (do jeito que estão, sem mudar maiúscula/minúscula).
+
+    **Tecnicamente:** escreva do zero `primeira_letra_de_cada(string $frase): string`.
+
+    **Exemplos:**
+    - `primeira_letra_de_cada("joao silva")` → `"js"`
+    - `primeira_letra_de_cada("maria clara")` → `"mc"`
+    - `primeira_letra_de_cada("php e legal")` → `"pel"`
+  starter_code: |
+    <?php
+
+    // Crie a funcao primeira_letra_de_cada(string $frase): string
+  hints:
+    - "Percorra explode(' ', $frase) e concatene $palavra[0]."
+  test_cases:
+    - { args: ["joao silva"],  expected: "js" }
+    - { args: ["maria clara"], expected: "mc" }
+    - { args: ["php e legal"], expected: "pel" }
+
+- slug: 05-strings/04-iniciais-v3
+  group_slug: 05-strings/04-iniciais
+  variation: 3
+  module_slug: 05-strings
+  module_title: "Strings"
+  module_order: 5
+  exercise_order: 4
+  title: "Últimas letras"
+  from_scratch: true
+  tags: ["string", "explode", "foreach", "índice"]
+  function_name: ultimas_letras
+  statement_md: |
+    **A ideia:** junte a ÚLTIMA letra de cada palavra da frase.
+
+    **Tecnicamente:** escreva do zero `ultimas_letras(string $frase): string`.
+
+    **Exemplos:**
+    - `ultimas_letras("sol mar")` → `"lr"`
+    - `ultimas_letras("php java")` → `"pa"`
+    - `ultimas_letras("a b c")` → `"abc"`
+  starter_code: |
+    <?php
+
+    // Crie a funcao ultimas_letras(string $frase): string
+  hints:
+    - "A última letra de $palavra é $palavra[strlen($palavra) - 1]."
+  test_cases:
+    - { args: ["sol mar"],  expected: "lr" }
+    - { args: ["php java"], expected: "pa" }
+    - { args: ["a b c"],    expected: "abc" }
+
+- slug: 05-strings/05-censurar-v2
+  group_slug: 05-strings/05-censurar
+  variation: 2
+  module_slug: 05-strings
+  module_title: "Strings"
+  module_order: 5
+  exercise_order: 5
+  title: "Trocar trecho"
+  from_scratch: true
+  tags: ["string", "str_replace"]
+  function_name: trocar
+  statement_md: |
+    **A ideia:** troque toda ocorrência de um trecho por outro (a versão geral do censurar).
+
+    **Tecnicamente:** escreva do zero `trocar(string $texto, string $de, string $para): string`.
+
+    **Exemplos:**
+    - `trocar("ola mundo", "mundo", "php")` → `"ola php"`
+    - `trocar("aaa", "a", "b")` → `"bbb"`
+    - `trocar("xyz", "q", "w")` → `"xyz"`
+  starter_code: |
+    <?php
+
+    // Crie a funcao trocar(string $texto, string $de, string $para): string
+  hints:
+    - "A ordem dos argumentos é str_replace(procurar, trocar_por, texto): return str_replace($de, $para, $texto);"
+  test_cases:
+    - { args: ["ola mundo", "mundo", "php"], expected: "ola php" }
+    - { args: ["aaa", "a", "b"],             expected: "bbb" }
+    - { args: ["xyz", "q", "w"],             expected: "xyz" }
+
+- slug: 05-strings/05-censurar-v3
+  group_slug: 05-strings/05-censurar
+  variation: 3
+  module_slug: 05-strings
+  module_title: "Strings"
+  module_order: 5
+  exercise_order: 5
+  title: "Remover espaços"
+  from_scratch: true
+  tags: ["string", "str_replace"]
+  function_name: remover_espacos
+  statement_md: |
+    **A ideia:** remova todos os espaços do texto.
+
+    **Tecnicamente:** escreva do zero `remover_espacos(string $texto): string`.
+
+    **Exemplos:**
+    - `remover_espacos("b o m")` → `"bom"`
+    - `remover_espacos("a b c")` → `"abc"`
+    - `remover_espacos("php")` → `"php"`
+  starter_code: |
+    <?php
+
+    // Crie a funcao remover_espacos(string $texto): string
+  hints:
+    - "Troque o espaço por vazio: return str_replace(' ', '', $texto);"
+  test_cases:
+    - { args: ["b o m"], expected: "bom" }
+    - { args: ["php"],   expected: "php" }
+    - { args: ["a b c"], expected: "abc" }
+    - { args: [""],      expected: "" }
+
+- slug: 05-strings/06-eh-palindromo-v2
+  group_slug: 05-strings/06-eh-palindromo
+  variation: 2
+  module_slug: 05-strings
+  module_title: "Strings"
+  module_order: 5
+  exercise_order: 6
+  title: "Texto invertido igual"
+  from_scratch: true
+  tags: ["string", "strrev", "comparação ==="]
+  function_name: texto_invertido_igual
+  statement_md: |
+    **A ideia:** diga se o primeiro texto é o segundo escrito de trás para frente.
+
+    **Tecnicamente:** escreva do zero `texto_invertido_igual(string $a, string $b): bool`.
+
+    **Exemplos:**
+    - `texto_invertido_igual("abc", "cba")` → `true`
+    - `texto_invertido_igual("abc", "abc")` → `false`
+    - `texto_invertido_igual("sol", "los")` → `true`
+  starter_code: |
+    <?php
+
+    // Crie a funcao texto_invertido_igual(string $a, string $b): bool
+  hints:
+    - "return $a === strrev($b);"
+  test_cases:
+    - { args: ["abc", "cba"], expected: true }
+    - { args: ["abc", "abc"], expected: false }
+    - { args: ["ovo", "ovo"], expected: true }
+    - { args: ["sol", "los"], expected: true }
+
+- slug: 05-strings/06-eh-palindromo-v3
+  group_slug: 05-strings/06-eh-palindromo
+  variation: 3
+  module_slug: 05-strings
+  module_title: "Strings"
+  module_order: 5
+  exercise_order: 6
+  title: "Número capicua"
+  from_scratch: true
+  tags: ["string", "strrev", "comparação ===", "cast"]
+  function_name: eh_capicua
+  statement_md: |
+    **A ideia:** um número capicua fica igual lido de trás para frente (como 121). Diga se o número é capicua.
+
+    **Tecnicamente:** escreva do zero `eh_capicua(int $numero): bool`.
+
+    **Exemplos:**
+    - `eh_capicua(121)` → `true`
+    - `eh_capicua(123)` → `false`
+    - `eh_capicua(1221)` → `true`
+  starter_code: |
+    <?php
+
+    // Crie a funcao eh_capicua(int $numero): bool
+  hints:
+    - "Transforme em texto e compare com o invertido: $s = (string)$numero; return $s === strrev($s);"
+  test_cases:
+    - { args: [121],  expected: true }
+    - { args: [123],  expected: false }
+    - { args: [7],    expected: true }
+    - { args: [1221], expected: true }
+    - { args: [10],   expected: false }

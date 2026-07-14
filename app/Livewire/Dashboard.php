@@ -35,6 +35,7 @@ class Dashboard extends Component
         $profile = Profile::current();
         $all = $curriculum->ordered();
         $next = $curriculum->nextAvailable($all);
+        $primaries = $curriculum->primaries($all);
 
         $modules = $curriculum->byModule($all)->map(function ($exercises) use ($curriculum, $all) {
             return [
@@ -52,8 +53,8 @@ class Dashboard extends Component
             'levelProgress' => $gamification->levelProgress($profile),
             'modules' => $modules,
             'next' => $next,
-            'completedCount' => $all->filter->isCompleted()->count(),
-            'totalCount' => $all->count(),
+            'completedCount' => $primaries->filter(fn ($p) => $curriculum->stateOf($p, $all) === 'concluido')->count(),
+            'totalCount' => $primaries->count(),
             'dailyGoal' => $gamification->dailyGoal(),
             'badges' => $badges->all(),
         ]);

@@ -133,9 +133,11 @@ class ExercisePlay extends Component
         $next = $curriculum->next($exercise);
 
         $attempts = AttemptLog::where('exercise_id', $exercise->id)->latest()->get();
+        $variations = $curriculum->variationsOf($exercise->groupSlug());
 
         return view('livewire.exercise-play', [
             'exercise' => $exercise,
+            'variations' => $variations,
             'statementHtml' => Str::markdown($exercise->statement_md ?? ''),
             'conceptHtml' => $exercise->concept_md ? Str::markdown($exercise->concept_md) : null,
             'completed' => $exercise->isCompleted(),

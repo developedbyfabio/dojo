@@ -109,6 +109,8 @@ class ExerciseImporter
         Exercise::updateOrCreate(
             ['slug' => $data['slug']],
             [
+                'group_slug' => $data['group_slug'] ?? $data['slug'],
+                'variation' => $data['variation'] ?? 1,
                 'module_slug' => $data['module_slug'],
                 'module_title' => $data['module_title'],
                 'module_order' => $data['module_order'],

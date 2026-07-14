@@ -244,6 +244,24 @@ tests/Feature/{DojoLoopTest,DojoPhase2Test}.php
 - **Efeitos**: confete (canvas-confetti) + som opcional (Web Audio, mudo em localStorage),
   shake no erro e animação reforçada de level-up.
 
+## Variações (praticar o mesmo conceito)
+
+Cada exercício é um **grupo** (`group_slug` + `variation`). Variações são
+exercícios-irmãos (mesmo `group_slug`, `variation` 2, 3…), cada um com seu próprio
+`slug`, arquivo em `workspace/`, função e casos.
+
+- **Painel**: só a variação 1 de cada grupo (uma carta por grupo) — a trilha não
+  infla. Contagens e badges são por grupo.
+- **Seletor** no topo do ExercisePlay lista as variações do grupo (aparece só se
+  houver mais de uma); a atual fica destacada e as concluídas marcadas com ✓.
+- **Completude/desbloqueio**: um grupo conta como concluído quando **qualquer**
+  variação é concluída; o "Próximo" leva ao próximo **grupo** (trocar de variação
+  é função do seletor). Cada variação dá o seu XP uma vez.
+
+A lógica de grupos vive em `App\Services\Curriculum` (`primaries`, `groupCompleted`,
+`variationsOf`, `isAvailable`, `next`). Adicionar variações = novas entradas YAML
+com `group_slug` apontando para o exercício primário.
+
 ## Recomeçar do zero
 
 Botão discreto no rodapé do Dashboard → modal de confirmação (Flux). Ao confirmar

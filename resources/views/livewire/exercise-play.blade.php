@@ -74,6 +74,29 @@
         </div>
     </div>
 
+    {{-- Seletor de variação (só quando o grupo tem mais de uma) --}}
+    @if ($variations->count() > 1)
+        <div class="flex flex-wrap items-center gap-2 rounded-xl border border-zinc-200 bg-white p-3 dark:border-zinc-700 dark:bg-zinc-800">
+            <span class="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Variações</span>
+            @foreach ($variations as $v)
+                @php($atual = $v->slug === $exercise->slug)
+                <a href="{{ route('exercise', $v->slug) }}" wire:navigate
+                   class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-medium transition
+                          {{ $atual
+                                ? 'border-indigo-500 bg-indigo-600 text-white'
+                                : ($v->isCompleted()
+                                    ? 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:shadow-sm dark:border-emerald-700/50 dark:bg-emerald-900/20 dark:text-emerald-300'
+                                    : 'border-zinc-300 bg-white text-zinc-600 hover:shadow-sm dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-300') }}">
+                    <span>Variação {{ $v->variation }}</span>
+                    @if ($v->isCompleted())
+                        <span>✓</span>
+                    @endif
+                    <span class="opacity-70">· {{ $v->title }}</span>
+                </a>
+            @endforeach
+        </div>
+    @endif
+
     {{-- Modo Fácil: tags de conceitos + exemplo parecido (não é a resposta) --}}
     @if ($mode === 'facil')
         @if (! empty($exercise->tags))

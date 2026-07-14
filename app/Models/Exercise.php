@@ -9,9 +9,14 @@ class Exercise extends Model
 {
     protected $guarded = [];
 
+    protected $attributes = [
+        'variation' => 1,
+    ];
+
     protected $casts = [
         'module_order' => 'integer',
         'exercise_order' => 'integer',
+        'variation' => 'integer',
         'difficulty' => 'integer',
         'xp' => 'integer',
         'from_scratch' => 'boolean',
@@ -54,5 +59,13 @@ class Exercise extends Model
     public function isCompleted(): bool
     {
         return (bool) ($this->progress?->completed);
+    }
+
+    /**
+     * Slug do grupo (conceito). Cai no próprio slug quando ausente.
+     */
+    public function groupSlug(): string
+    {
+        return $this->group_slug ?: $this->slug;
     }
 }
